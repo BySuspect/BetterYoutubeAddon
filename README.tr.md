@@ -14,8 +14,8 @@ Araç çubuğundaki açılır pencereden açılıp kapatılır. Hepsi varsayıla
   açıkken hiçbir şey yapmaz ve üstteki anahtara göre önceliklidir.
 - **Shorts'u gizle**: Shorts'u kenar çubuğundan, akışlardan ve arama sonuçlarından kaldırır.
 - **Sol menüyü sadeleştir**: oturum açma uyarısını, Shorts'u, Keşfet'i, YouTube'dan daha
-  fazlası'nı, Bildirme geçmişi'ni ve alt bağlantıları kaldırır. Kendi aboneliklerin ve
-  listelerin kalır.
+  fazlası'nı, Ayarlar ile Bildirme geçmişi bölümünü ve alt bağlantıları kaldırır. Kendi
+  aboneliklerin ve listelerin kalır.
 
 ## Ayarlar
 

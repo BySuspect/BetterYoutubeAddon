@@ -14,7 +14,8 @@ Toggle them from the toolbar popup. All of them are on by default.
   nothing while you are signed in, and takes priority over the switch above.
 - **Hide Shorts**: removes Shorts from the sidebar, feeds and search results.
 - **Simplify the side menu**: removes the sign-in prompt, Shorts, Explore, More from YouTube,
-  Report history and the footer links. Your own subscriptions and lists stay.
+  the Settings and Report history section, and the footer links. Your own subscriptions and lists
+  stay.
 
 ## Settings
 

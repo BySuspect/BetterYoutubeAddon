@@ -16,15 +16,29 @@ html[data-by-hide-shorts] :is(
   display: none !important;
 }
 
-/* simplify-menu: sign-in prompt, Shorts, Explore, More from YouTube, Report history, footer links */
+/* simplify-menu: sign-in prompt, Shorts, Explore, More from YouTube, Report history, footer links.
+   YouTube varies the menu's layout, so this names what stays instead: Home, Subscriptions (with
+   channels) and You (with History). Some layouts put everything in the Home section, so its
+   entries are checked one by one. */
 html[data-by-simplify-menu] :is(
   ytd-guide-signin-promo-renderer,
   ytd-guide-entry-renderer:has(a[title="Shorts"]),
   ytd-mini-guide-entry-renderer[aria-label="Shorts"],
-  ytd-guide-section-renderer:has(
-    a:is([href="/gaming"], [href="/premium"], [href="/reporthistory"])
-  ),
+  :is(ytd-guide-section-renderer, ytd-guide-collapsible-section-entry-renderer):not(:has(
+    a:is([href="/"], [href^="/@"], [href="/feed/channels"], [href="/feed/you"], [href="/feed/history"])
+  )),
+  ytd-guide-section-renderer:has(a[href="/"]) ytd-guide-entry-renderer:not(:has(
+    a:is([href="/"], [href^="/@"], [href="/feed/subscriptions"], [href="/feed/channels"], [href="/feed/you"], [href="/feed/history"])
+  )),
   ytd-guide-renderer #footer
 ) {
   display: none !important;
+}
+
+/* No divider below the last section that stays. */
+html[data-by-simplify-menu] ytd-guide-section-renderer:not(:has(
+  ~ ytd-guide-section-renderer
+  a:is([href="/"], [href^="/@"], [href="/feed/channels"], [href="/feed/you"], [href="/feed/history"])
+)) {
+  border-bottom: 0 !important;
 }
