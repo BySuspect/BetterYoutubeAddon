@@ -38,6 +38,8 @@ Araç çubuğundaki açılır pencereden açılıp kapatılır. Hepsi varsayıla
 
 - **Akışlarda ve aramada Shorts'u gizle**: Shorts raflarını akışlardan ve arama sonuçlarından
   kaldırır.
+- **YouTube'un tanıtım pencerelerini gizle**: YouTube Music, Premium ve benzeri ürünler için
+  çıkan pencereleri kaldırır.
 
 ## Ayarlar
 

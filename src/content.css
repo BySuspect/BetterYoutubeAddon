@@ -132,3 +132,8 @@ html[data-by-hide-shorts] :is(
 ) {
   display: none !important;
 }
+
+/* hide-promos: pop-ups for YouTube Music, Premium and the like; other dialogs stay */
+html[data-by-hide-promos] tp-yt-paper-dialog:has(> yt-mealbar-promo-renderer) {
+  display: none !important;
+}

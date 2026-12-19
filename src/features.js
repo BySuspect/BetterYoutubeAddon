@@ -35,7 +35,10 @@ const FEATURE_GROUPS = [
   },
   {
     label: "groupGeneral",
-    features: [{ id: "hide-shorts", label: "featureHideShorts" }],
+    features: [
+      { id: "hide-shorts", label: "featureHideShorts" },
+      { id: "hide-promos", label: "featureHidePromos" },
+    ],
   },
 ];
 

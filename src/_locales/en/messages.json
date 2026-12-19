@@ -56,6 +56,9 @@
   "featureHideShorts": {
     "message": "Hide Shorts in feeds and search"
   },
+  "featureHidePromos": {
+    "message": "Hide YouTube's own promo pop-ups"
+  },
   "settings": {
     "message": "Settings"
   },

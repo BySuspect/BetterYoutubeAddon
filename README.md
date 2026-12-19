@@ -34,6 +34,7 @@ Toggle them from the toolbar popup. All of them are on by default.
 **Everywhere**
 
 - **Hide Shorts in feeds and search**: removes Shorts shelves from feeds and search results.
+- **Hide YouTube's own promo pop-ups**: removes pop-ups for YouTube Music, Premium and the like.
 
 ## Settings
 

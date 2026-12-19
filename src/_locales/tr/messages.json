@@ -56,6 +56,9 @@
   "featureHideShorts": {
     "message": "Akışlarda ve aramada Shorts'u gizle"
   },
+  "featureHidePromos": {
+    "message": "YouTube'un tanıtım pencerelerini gizle"
+  },
   "settings": {
     "message": "Ayarlar"
   },
