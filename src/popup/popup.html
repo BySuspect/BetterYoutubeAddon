@@ -5,10 +5,46 @@
     <title>BetterYoutube</title>
     <link rel="stylesheet" href="popup.css">
     <script src="../features.js" defer></script>
+    <script src="i18n.js" defer></script>
     <script src="popup.js" defer></script>
   </head>
   <body>
-    <h1>BetterYoutube</h1>
-    <main id="features"></main>
+    <section id="home" class="view">
+      <header>
+        <img src="../icons/icon.svg" alt="" width="24" height="24">
+        <h1>BetterYoutube</h1>
+      </header>
+      <main id="features"></main>
+      <footer>
+        <span id="version"></span>
+        <button id="open-settings" type="button" data-i18n="settings"></button>
+      </footer>
+    </section>
+
+    <section id="settings" class="view" hidden>
+      <header>
+        <button id="close-settings" type="button" data-i18n-label="back">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h1 data-i18n="settings"></h1>
+      </header>
+      <main>
+        <label class="row">
+          <span data-i18n="theme"></span>
+          <select id="theme">
+            <option value="light" data-i18n="themeLight"></option>
+            <option value="dark" data-i18n="themeDark"></option>
+          </select>
+        </label>
+        <label class="row">
+          <span data-i18n="language"></span>
+          <select id="language">
+            <option value="auto" data-i18n="languageAuto"></option>
+          </select>
+        </label>
+      </main>
+    </section>
   </body>
 </html>

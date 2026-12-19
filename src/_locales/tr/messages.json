@@ -1,0 +1,29 @@
+{
+  "extensionDescription": {
+    "message": "YouTube'u istediğin gibi özelleştir."
+  },
+  "featureHideShorts": {
+    "message": "Shorts'u gizle"
+  },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "back": {
+    "message": "Geri"
+  },
+  "theme": {
+    "message": "Tema"
+  },
+  "themeLight": {
+    "message": "Gündüz"
+  },
+  "themeDark": {
+    "message": "Gece"
+  },
+  "language": {
+    "message": "Dil"
+  },
+  "languageAuto": {
+    "message": "Tarayıcı dili"
+  }
+}

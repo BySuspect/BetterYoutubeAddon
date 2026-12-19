@@ -1,21 +1,82 @@
 "use strict";
 
-async function render() {
-  const settings = await loadSettings();
-  const rows = FEATURES.map(({ id, label }) => {
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.id = id;
-    checkbox.checked = settings[id];
-    checkbox.addEventListener("change", () => {
-      browser.storage.local.set({ [id]: checkbox.checked });
-    });
+const byId = (id) => document.getElementById(id);
 
-    const row = document.createElement("label");
-    row.append(label, checkbox);
-    return row;
-  });
-  document.getElementById("features").replaceChildren(...rows);
+function save(key, value) {
+  return browser.storage.local.set({ [key]: value });
 }
 
-render();
+function createFeatureRow({ id, label }, enabled) {
+  const name = document.createElement("span");
+  name.dataset.i18n = label;
+
+  const toggle = document.createElement("input");
+  toggle.type = "checkbox";
+  toggle.className = "switch";
+  toggle.id = id;
+  toggle.setAttribute("role", "switch");
+  toggle.checked = enabled;
+  toggle.addEventListener("change", () => save(id, toggle.checked));
+
+  const row = document.createElement("label");
+  row.className = "row";
+  row.append(name, toggle);
+  return row;
+}
+
+async function applyLanguage(setting) {
+  await loadLanguage(setting);
+  for (const element of document.querySelectorAll("[data-i18n]")) {
+    element.textContent = translate(element.dataset.i18n);
+  }
+  for (const element of document.querySelectorAll("[data-i18n-label]")) {
+    const text = translate(element.dataset.i18nLabel);
+    element.title = text;
+    element.setAttribute("aria-label", text);
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+}
+
+function showSettings(open) {
+  byId("home").hidden = open;
+  byId("settings").hidden = !open;
+  byId(open ? "close-settings" : "open-settings").focus();
+}
+
+async function init() {
+  const settings = await loadSettings();
+  const systemTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const theme = settings.theme ?? systemTheme;
+  applyTheme(theme);
+
+  byId("features").append(
+    ...FEATURES.map((feature) => createFeatureRow(feature, settings[feature.id])),
+  );
+  byId("version").textContent = `v${browser.runtime.getManifest().version}`;
+  byId("open-settings").addEventListener("click", () => showSettings(true));
+  byId("close-settings").addEventListener("click", () => showSettings(false));
+
+  const themeSelect = byId("theme");
+  themeSelect.value = theme;
+  themeSelect.addEventListener("change", () => {
+    applyTheme(themeSelect.value);
+    save("theme", themeSelect.value);
+  });
+
+  const languageSelect = byId("language");
+  for (const [code, name] of Object.entries(LANGUAGES)) {
+    languageSelect.add(new Option(name, code));
+  }
+  languageSelect.value = settings.language;
+  languageSelect.addEventListener("change", () => {
+    applyLanguage(languageSelect.value);
+    save("language", languageSelect.value);
+  });
+
+  await applyLanguage(settings.language);
+}
+
+init();

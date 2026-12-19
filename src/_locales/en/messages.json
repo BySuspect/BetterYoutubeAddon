@@ -1,0 +1,29 @@
+{
+  "extensionDescription": {
+    "message": "Customize YouTube the way you like it."
+  },
+  "featureHideShorts": {
+    "message": "Hide Shorts"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "theme": {
+    "message": "Theme"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "languageAuto": {
+    "message": "Browser language"
+  }
+}

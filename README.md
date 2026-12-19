@@ -10,6 +10,13 @@ Toggle them from the toolbar popup. All of them are off by default.
 
 - **Hide Shorts**: removes Shorts from the sidebar, feeds and search results.
 
+## Settings
+
+The **Settings** button in the popup holds:
+
+- **Theme**: light or dark. Follows the system until you pick one.
+- **Language**: English or Turkish. Follows the browser by default and falls back to English.
+
 ## Development
 
 ```bash
@@ -30,7 +37,12 @@ To load it by hand, open `about:debugging#/runtime/this-firefox`, choose
 | `src/features.js` | Feature list and settings, shared by the page script and popup |
 | `src/content.js` | Marks the YouTube page with the enabled features |
 | `src/content.css` | Styles for each feature |
-| `src/popup/` | Toolbar popup |
+| `src/popup/` | Toolbar popup: feature switches and settings |
+| `src/_locales/` | Translations |
 
-To add a CSS-only feature, add an entry to `src/features.js` and a rule scoped to
-`html[data-by-<id>]` in `src/content.css`. The popup toggle appears by itself.
+To add a CSS-only feature, add an entry to `src/features.js`, its label to every file in
+`src/_locales/`, and a rule scoped to `html[data-by-<id>]` in `src/content.css`. The popup
+switch appears by itself.
+
+To add a language, create `src/_locales/<code>/messages.json` and list it in
+`src/popup/i18n.js`.
