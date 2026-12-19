@@ -5,6 +5,11 @@
 // `label` is a message key in _locales.
 const FEATURES = [
   {
+    id: "hide-home-feed",
+    label: "featureHideHomeFeed",
+    default: false,
+  },
+  {
     id: "hide-shorts",
     label: "featureHideShorts",
     default: false,

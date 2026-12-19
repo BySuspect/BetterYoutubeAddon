@@ -8,6 +8,7 @@ A Firefox extension that customizes YouTube. Requires Firefox 142 or newer.
 
 Toggle them from the toolbar popup. All of them are off by default.
 
+- **Hide home page recommendations**: removes the recommended videos from the home page.
 - **Hide Shorts**: removes Shorts from the sidebar, feeds and search results.
 
 ## Settings

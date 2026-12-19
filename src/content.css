@@ -1,3 +1,8 @@
+/* hide-home-feed: recommended videos and topic chips on the home page */
+html[data-by-hide-home-feed] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+  display: none !important;
+}
+
 /* hide-shorts: sidebar entries, home and subscription shelves, search results */
 html[data-by-hide-shorts] :is(
   ytd-guide-entry-renderer:has(a[title="Shorts"]),

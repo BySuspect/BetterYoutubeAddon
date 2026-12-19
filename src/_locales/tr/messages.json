@@ -2,6 +2,9 @@
   "extensionDescription": {
     "message": "YouTube'u istediğin gibi özelleştir."
   },
+  "featureHideHomeFeed": {
+    "message": "Ana sayfa önerilerini gizle"
+  },
   "featureHideShorts": {
     "message": "Shorts'u gizle"
   },

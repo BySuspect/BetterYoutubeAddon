@@ -8,6 +8,7 @@ YouTube'u özelleştiren bir Firefox eklentisi. Firefox 142 veya daha yenisi ger
 
 Araç çubuğundaki açılır pencereden açılıp kapatılır. Hepsi varsayılan olarak kapalıdır.
 
+- **Ana sayfa önerilerini gizle**: önerilen videoları ana sayfadan kaldırır.
 - **Shorts'u gizle**: Shorts'u kenar çubuğundan, akışlardan ve arama sonuçlarından kaldırır.
 
 ## Ayarlar
