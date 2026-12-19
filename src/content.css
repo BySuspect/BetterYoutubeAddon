@@ -1,0 +1,10 @@
+/* hide-shorts: sidebar entries, home and subscription shelves, search results */
+html[data-by-hide-shorts] :is(
+  ytd-guide-entry-renderer:has(a[title="Shorts"]),
+  ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+  ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+  ytd-reel-shelf-renderer,
+  grid-shelf-view-model:has(ytm-shorts-lockup-view-model)
+) {
+  display: none !important;
+}
