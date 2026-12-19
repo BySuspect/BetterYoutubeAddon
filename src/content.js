@@ -1,12 +1,31 @@
 "use strict";
 
-async function applySettings() {
-  const settings = await loadSettings();
-  for (const { id } of FEATURES) {
-    document.documentElement.toggleAttribute(`data-by-${id}`, settings[id]);
+const ACCOUNT = "data-by-account"; // set by account.js
+const root = document.documentElement;
+let settings = null;
+
+function applySettings() {
+  if (!settings) return;
+  // This tab's own account wins over the stored one, which may come from another tab.
+  const account = root.getAttribute(ACCOUNT) ?? settings.account;
+  const mode = getMode({ ...settings, account });
+  for (const feature of FEATURES) {
+    const enabled = settings[feature.id] && isAvailable(feature, mode);
+    root.toggleAttribute(`data-by-${feature.id}`, enabled);
   }
 }
 
+async function refresh() {
+  settings = await loadSettings();
+  applySettings();
+}
+
 // Apply popup changes to open tabs without a reload.
-browser.storage.local.onChanged.addListener(applySettings);
-applySettings();
+browser.storage.local.onChanged.addListener(refresh);
+
+new MutationObserver(() => {
+  applySettings();
+  browser.storage.local.set({ account: root.getAttribute(ACCOUNT) });
+}).observe(root, { attributeFilter: [ACCOUNT] });
+
+refresh();

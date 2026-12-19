@@ -74,17 +74,24 @@ main {
   overflow-y: auto;
 }
 
-h2 {
-  margin: 0;
-  padding: 10px 0 4px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
+details {
+  border-bottom: 1px solid var(--border);
 }
 
-.group + .group {
-  margin-top: 6px;
-  border-top: 1px solid var(--border);
+summary {
+  --icon: url("../resources/popup/chevron.svg");
+  --icon-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+details[open] summary::after {
+  rotate: 180deg;
 }
 
 .row {
@@ -96,11 +103,15 @@ h2 {
   padding: 6px 0;
 }
 
-#features .row {
+.row[hidden] {
+  display: none;
+}
+
+.row:has(.switch) {
   cursor: pointer;
 }
 
-#version {
+#status {
   color: var(--muted);
   font-size: 12px;
 }
@@ -127,7 +138,8 @@ select:hover {
 }
 
 /* The icon files only give the shape; the color follows the theme. */
-.icon-button::before {
+.icon-button::before,
+summary::after {
   width: var(--icon-size);
   height: var(--icon-size);
   background: currentColor;

@@ -6,14 +6,26 @@ YouTube'u özelleştiren bir Firefox eklentisi. Firefox 142 veya daha yenisi ger
 
 ## Özellikler
 
-Araç çubuğundaki açılır pencereden açılıp kapatılır. Hepsi varsayılan olarak açıktır.
+Araç çubuğundaki açılır pencerede bir grubu açıp özelliklerini açıp kapatabilirsin. Hepsi
+varsayılan olarak açıktır.
+
+Eklenti oturumun kapalı mı, açık mı, yoksa YouTube Premium'lu mu olduğunu algılar ve yalnızca o
+durumda işe yarayan özellikleri sunar. Geçerli mod, açılır pencerede sürümün yanında yazar.
+Hesabınla ilgili hiçbir bilgi tarayıcıdan çıkmaz.
+
+| Yalnızca bazı modlarda | Hesapsız | Hesap | Premium |
+| --- | --- | --- | --- |
+| Önerileri gizle | | ✓ | ✓ |
+| Hesap yokken önerileri geri getir | ✓ | | |
+| Sponsorlu içerikleri gizle, reklamları hızlı geç | ✓ | ✓ | |
+| Oturum açma uyarısını gizle | ✓ | | |
+| Ayarlar ve Yardım'ı gizle | | ✓ | ✓ |
 
 **Ana sayfa**
 
 - **Önerileri gizle**: önerilen videoları kaldırır.
 - **Hesap yokken önerileri geri getir**: YouTube, hesap yokken ana sayfayı boş bırakır. Bu
-  özellik sayfayı Müzik, Oyun, Spor ve Haberler sayfalarındaki videolarla doldurur. Oturum
-  açıkken hiçbir şey yapmaz ve üstteki anahtara göre önceliklidir.
+  özellik sayfayı Müzik, Oyun, Spor ve Haberler sayfalarındaki videolarla doldurur.
 - **Sponsorlu içerikleri gizle**: üstteki afişi ve videoların arasındaki sponsorlu kartları
   kaldırır.
 
@@ -48,6 +60,8 @@ Açılır penceredeki çark düğmesinde şunlar bulunur:
 - **Tema**: gündüz veya gece. Sen seçene kadar sistem temasını izler.
 - **Dil**: İngilizce veya Türkçe. Varsayılan olarak tarayıcının dilini izler, o dil yoksa
   İngilizce kullanılır.
+- **Geliştirici modu**: açılır pencerenin en üstüne mod seçimi ekler, böylece başka bir hesap
+  modunun özellikleri denenebilir. YouTube'un gördüğü hesabı değiştirmez.
 
 ## Kurulum
 
@@ -62,10 +76,27 @@ npm install     # araçları kur
 npm start       # eklenti yüklü geçici bir Firefox profili aç
 npm run lint    # eklentiyi doğrula
 npm run build   # paketi dist/ klasörüne yaz
+npm test        # eklentiyi gerçek YouTube'da dene
 ```
 
 Elle yüklemek için `about:debugging#/runtime/this-firefox` sayfasını aç,
 **Geçici Eklenti Yükle** seçeneğine tıkla ve `src/manifest.json` dosyasını seç.
+
+### Test hesapları
+
+`npm test`, ekransız bir Firefox'ta her hesap modu için bir kez çalışır. Kurulum yapmadan
+hesapsız modu dener. Diğer ikisi için bu komutların açtığı pencerede bir kez elle oturum aç,
+sonra pencereyi kapat:
+
+```bash
+npm run test:login -- free
+npm run test:login -- premium
+```
+
+Oturumlar deponun dışında, `~/.local/share/betteryoutube-tests/` altındaki Firefox
+profillerinde kalır. Bu klasörleri ele geçiren hesapları kullanabilir, kimseyle paylaşma.
+Testler bir video oynatır, bu da hesabın izleme geçmişinde görünür. Tek bir modu denemek için
+adını yaz: `npm test -- premium`.
 
 ## Yapı
 
@@ -75,11 +106,13 @@ Elle yüklemek için `about:debugging#/runtime/this-firefox` sayfasını aç,
 | `src/features.js` | Özellik listesi ve ayarlar; sayfa betiği ve açılır pencere ortak kullanır |
 | `src/content.js` | YouTube sayfasını açık olan özelliklerle işaretler |
 | `src/content.css` | Her özelliğin stilleri |
+| `src/account.js` | Hesap modunu algılar |
 | `src/home-feed.js` | Oturumsuz ana sayfayı doldurur |
 | `src/player.js` | Reklamları hızlandırır, tiyatro modunu açar |
 | `src/popup/` | Araç çubuğu açılır penceresi: özellik anahtarları ve ayarlar |
 | `src/resources/` | Resimler, kullanım yerine göre ayrı klasörlerde: `logo/`, `popup/` |
 | `src/_locales/` | Çeviriler |
+| `tests/` | Tarayıcı testleri ve test hesabı kurulumu |
 | `scripts/changelog.mjs` | Commit başlıklarından changelog oluşturur |
 | `.github/workflows/` | Changelog ve sürüm otomasyonu |
 

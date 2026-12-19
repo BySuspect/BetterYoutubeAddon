@@ -91,7 +91,7 @@
       return;
     }
 
-    if (window.ytcfg?.get("LOGGED_IN") !== false || !isEmptyFeed(grid.data)) return;
+    if (!isEmptyFeed(grid.data)) return;
 
     feed ??= fetchFeed();
     const contents = await feed;

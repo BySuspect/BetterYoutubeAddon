@@ -79,5 +79,26 @@
   },
   "languageAuto": {
     "message": "Tarayıcı dili"
+  },
+  "developerMode": {
+    "message": "Geliştirici modu"
+  },
+  "mode": {
+    "message": "Eklenti modu"
+  },
+  "modeAuto": {
+    "message": "Otomatik"
+  },
+  "modeSignedOut": {
+    "message": "Hesapsız"
+  },
+  "modeFree": {
+    "message": "Hesap"
+  },
+  "modePremium": {
+    "message": "Premium hesap"
+  },
+  "modeUnknown": {
+    "message": "Hesap henüz algılanmadı"
   }
 }

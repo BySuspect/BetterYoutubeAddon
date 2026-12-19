@@ -79,5 +79,26 @@
   },
   "languageAuto": {
     "message": "Browser language"
+  },
+  "developerMode": {
+    "message": "Developer mode"
+  },
+  "mode": {
+    "message": "Extension mode"
+  },
+  "modeAuto": {
+    "message": "Automatic"
+  },
+  "modeSignedOut": {
+    "message": "Signed out"
+  },
+  "modeFree": {
+    "message": "Account"
+  },
+  "modePremium": {
+    "message": "Premium account"
+  },
+  "modeUnknown": {
+    "message": "Account not detected yet"
   }
 }

@@ -14,9 +14,20 @@
         <img src="../resources/logo/icon.svg" alt="" width="24" height="24">
         <h1>BetterYoutube</h1>
       </header>
-      <main id="features"></main>
+      <main>
+        <label id="mode-row" class="row" hidden>
+          <span data-i18n="mode"></span>
+          <select id="mode">
+            <option value="auto" data-i18n="modeAuto"></option>
+            <option value="signed-out" data-i18n="modeSignedOut"></option>
+            <option value="free" data-i18n="modeFree"></option>
+            <option value="premium" data-i18n="modePremium"></option>
+          </select>
+        </label>
+        <div id="features"></div>
+      </main>
       <footer>
-        <span id="version"></span>
+        <span id="status"><span id="version"></span> · <span id="account"></span></span>
         <button id="open-settings" class="icon-button" type="button" data-i18n-label="settings"></button>
       </footer>
     </section>
@@ -39,6 +50,10 @@
           <select id="language">
             <option value="auto" data-i18n="languageAuto"></option>
           </select>
+        </label>
+        <label class="row">
+          <span data-i18n="developerMode"></span>
+          <input id="developer-mode" class="switch" type="checkbox" role="switch">
         </label>
       </main>
     </section>

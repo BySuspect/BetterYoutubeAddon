@@ -6,14 +6,25 @@ A Firefox extension that customizes YouTube. Requires Firefox 142 or newer.
 
 ## Features
 
-Toggle them from the toolbar popup. All of them are on by default.
+Open a group in the toolbar popup to toggle its features. All of them are on by default.
+
+The extension detects whether you are signed out, signed in, or signed in with YouTube Premium,
+and only offers the features that make sense there. The popup shows the current mode next to the
+version. Nothing about your account leaves the browser.
+
+| Only in some modes | Signed out | Account | Premium |
+| --- | --- | --- | --- |
+| Hide recommendations | | ✓ | ✓ |
+| Bring back recommendations when signed out | ✓ | | |
+| Hide sponsored content, speed up ads | ✓ | ✓ | |
+| Hide sign-in prompt | ✓ | | |
+| Hide Settings and Help | | ✓ | ✓ |
 
 **Home page**
 
 - **Hide recommendations**: removes the recommended videos.
 - **Bring back recommendations when signed out**: YouTube leaves the home page empty without an
-  account. This fills it with videos from its Music, Gaming, Sports and News pages. It does
-  nothing while you are signed in, and takes priority over the switch above.
+  account. This fills it with videos from its Music, Gaming, Sports and News pages.
 - **Hide sponsored content**: removes the banner on top and the sponsored cards between videos.
 
 **Side menu**
@@ -42,6 +53,8 @@ The gear button in the popup holds:
 
 - **Theme**: light or dark. Follows the system until you pick one.
 - **Language**: English or Turkish. Follows the browser by default and falls back to English.
+- **Developer mode**: adds a mode choice to the top of the popup, to try the features of another
+  account mode. It does not change which account YouTube sees.
 
 ## Install
 
@@ -56,10 +69,27 @@ npm install     # install the tooling
 npm start       # open a temporary Firefox profile with the extension loaded
 npm run lint    # validate the extension
 npm run build   # write the package to dist/
+npm test        # check the extension on the real YouTube
 ```
 
 To load it by hand, open `about:debugging#/runtime/this-firefox`, choose
 **Load Temporary Add-on** and pick `src/manifest.json`.
+
+### Test accounts
+
+`npm test` runs in a headless Firefox, once per account mode. Without any setup it covers the
+signed-out mode. For the other two, sign in once by hand in the window these commands open, then
+close it:
+
+```bash
+npm run test:login -- free
+npm run test:login -- premium
+```
+
+The sign-ins stay in Firefox profiles under `~/.local/share/betteryoutube-tests/`, outside the
+repository. Anyone with those folders can use the accounts, so never share them. The tests play a
+video, which shows up in the account's watch history. To test one mode, name it:
+`npm test -- premium`.
 
 ## Layout
 
@@ -69,11 +99,13 @@ To load it by hand, open `about:debugging#/runtime/this-firefox`, choose
 | `src/features.js` | Feature list and settings, shared by the page script and popup |
 | `src/content.js` | Marks the YouTube page with the enabled features |
 | `src/content.css` | Styles for each feature |
+| `src/account.js` | Detects the account mode |
 | `src/home-feed.js` | Fills the signed-out home page |
 | `src/player.js` | Speeds up ads and turns on theater mode |
 | `src/popup/` | Toolbar popup: feature switches and settings |
 | `src/resources/` | Images, in one folder per place of use: `logo/`, `popup/` |
 | `src/_locales/` | Translations |
+| `tests/` | Browser tests and test account setup |
 | `scripts/changelog.mjs` | Builds the changelog from commit titles |
 | `.github/workflows/` | Changelog and release automation |
 
