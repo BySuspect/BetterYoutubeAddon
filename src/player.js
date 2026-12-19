@@ -1,6 +1,6 @@
 "use strict";
 
-// speed-up-ads and theater-mode: runs in the page's own world, so clicks reach YouTube's player.
+// speed-up-ads and theater-mode: runs in the page's own world, next to YouTube's player.
 (() => {
   const SPEED_UP_ADS = "data-by-speed-up-ads";
   const THEATER_MODE = "data-by-theater-mode";
@@ -26,7 +26,9 @@
       }
       video.muted = true;
       if (video.playbackRate !== AD_RATE) video.playbackRate = AD_RATE;
-      player.querySelector(SKIP_BUTTONS)?.click();
+      // YouTube ignores clicks made by scripts, so jump to the end once skipping is allowed.
+      const canSkip = [...player.querySelectorAll(SKIP_BUTTONS)].some((button) => button.offsetHeight > 0);
+      if (canSkip && video.currentTime < video.duration) video.currentTime = video.duration;
     } else if (inAd) {
       inAd = false;
       video.muted = viewer.muted;

@@ -26,7 +26,7 @@ Toggle them from the toolbar popup. All of them are on by default.
 **Watch page**
 
 - **Mute, black out and speed up ads**: plays video ads at 16x behind a silent black screen and
-  presses Skip as soon as it appears. Your sound and speed come back with the video.
+  skips them as soon as YouTube's Skip button appears. Your sound and speed come back with the video.
 - **Always use theater mode**: opens every video in theater mode. Leaving it by hand lasts until
   the next video.
 - **Hide sponsored content**: removes ads beside, below and on top of the video.

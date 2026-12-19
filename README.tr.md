@@ -28,7 +28,7 @@ Araç çubuğundaki açılır pencereden açılıp kapatılır. Hepsi varsayıla
 **Video sayfası**
 
 - **Reklamları sessiz, siyah ve hızlı geç**: video reklamlarını sessiz ve siyah bir ekranın
-  arkasında 16 kat hızda oynatır, Atla düğmesi çıkar çıkmaz basar. Videoyla birlikte kendi ses
+  arkasında 16 kat hızda oynatır, YouTube'un Atla düğmesi çıkar çıkmaz reklamı atlar. Videoyla birlikte kendi ses
   ve hız ayarın geri gelir.
 - **Her zaman tiyatro modu**: her videoyu tiyatro modunda açar. Elle çıkarsan bir sonraki
   videoya kadar öyle kalır.
