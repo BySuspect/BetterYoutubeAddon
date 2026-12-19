@@ -24,7 +24,7 @@ html[data-by-hide-home-ads] ytd-browse[page-subtype="home"] :is(
 /* hide-menu-shorts */
 html[data-by-hide-menu-shorts] :is(
   ytd-guide-entry-renderer:has(a[title="Shorts"]),
-  ytd-mini-guide-entry-renderer[aria-label="Shorts"]
+  ytd-mini-guide-entry-renderer:has(a[href^="/shorts"])
 ) {
   display: none !important;
 }
@@ -68,6 +68,12 @@ html:is([data-by-hide-menu-explore], [data-by-hide-menu-more])
   grid-template-rows: 1fr !important;
   overflow: visible !important;
   visibility: visible !important;
+}
+
+/* The narrow bar shown while the menu is closed has its own "More" button, which links nowhere. */
+html:is([data-by-hide-menu-explore], [data-by-hide-menu-more])
+  ytd-mini-guide-entry-renderer:has(a[href="#"]) {
+  display: none !important;
 }
 
 /* hide-menu-settings, hide-menu-report: both live in the last section */
