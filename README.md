@@ -13,7 +13,7 @@ Toggle them from the toolbar popup. All of them are on by default.
 
 ## Settings
 
-The **Settings** button in the popup holds:
+The gear button in the popup holds:
 
 - **Theme**: light or dark. Follows the system until you pick one.
 - **Language**: English or Turkish. Follows the browser by default and falls back to English.

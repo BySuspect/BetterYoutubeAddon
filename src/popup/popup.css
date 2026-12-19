@@ -108,7 +108,7 @@ select:hover {
   border-color: var(--muted);
 }
 
-#close-settings {
+.icon-button {
   display: flex;
   padding: 6px;
 }

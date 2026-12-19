@@ -13,7 +13,7 @@ Araç çubuğundaki açılır pencereden açılıp kapatılır. Hepsi varsayıla
 
 ## Ayarlar
 
-Açılır penceredeki **Ayarlar** düğmesinde şunlar bulunur:
+Açılır penceredeki çark düğmesinde şunlar bulunur:
 
 - **Tema**: gündüz veya gece. Sen seçene kadar sistem temasını izler.
 - **Dil**: İngilizce veya Türkçe. Varsayılan olarak tarayıcının dilini izler, o dil yoksa
