@@ -74,3 +74,7 @@ switch appears by itself.
 
 To add a language, create `src/_locales/<code>/messages.json` and list it in
 `src/popup/i18n.js`.
+
+## License
+
+[MIT](LICENSE)

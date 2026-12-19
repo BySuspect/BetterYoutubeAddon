@@ -1,6 +1,7 @@
 {
   "name": "better-youtube",
   "private": true,
+  "license": "MIT",
   "description": "Firefox extension that customizes YouTube",
   "scripts": {
     "start": "web-ext run --source-dir src --start-url https://www.youtube.com/",

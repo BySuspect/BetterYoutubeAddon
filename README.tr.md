@@ -81,3 +81,7 @@ görünür.
 
 Yeni bir dil eklemek için `src/_locales/<kod>/messages.json` dosyasını oluştur ve dili
 `src/popup/i18n.js` listesine ekle.
+
+## Lisans
+
+[MIT](LICENSE)
