@@ -18,7 +18,7 @@
     },
     {
       "matches": ["*://www.youtube.com/*"],
-      "js": ["home-feed.js"],
+      "js": ["home-feed.js", "player.js"],
       "run_at": "document_start",
       "world": "MAIN"
     }

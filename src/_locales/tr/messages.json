@@ -2,17 +2,59 @@
   "extensionDescription": {
     "message": "YouTube'u istediğin gibi özelleştir."
   },
+  "groupHome": {
+    "message": "Ana sayfa"
+  },
   "featureHideHomeFeed": {
-    "message": "Ana sayfa önerilerini gizle"
+    "message": "Önerileri gizle"
   },
   "featureRestoreHomeFeed": {
     "message": "Hesap yokken önerileri geri getir"
   },
-  "featureHideShorts": {
+  "featureHideHomeAds": {
+    "message": "Sponsorlu içerikleri gizle"
+  },
+  "groupMenu": {
+    "message": "Sol menü"
+  },
+  "featureHideMenuShorts": {
     "message": "Shorts'u gizle"
   },
-  "featureSimplifyMenu": {
-    "message": "Sol menüyü sadeleştir"
+  "featureHideMenuSignIn": {
+    "message": "Oturum açma uyarısını gizle"
+  },
+  "featureHideMenuExplore": {
+    "message": "Keşfet'i gizle"
+  },
+  "featureHideMenuMore": {
+    "message": "YouTube'dan daha fazlası'nı gizle"
+  },
+  "featureHideMenuSettings": {
+    "message": "Ayarlar ve Yardım'ı gizle"
+  },
+  "featureHideMenuReport": {
+    "message": "Bildirme geçmişi'ni gizle"
+  },
+  "featureHideMenuFooter": {
+    "message": "Alt bağlantıları gizle"
+  },
+  "groupWatch": {
+    "message": "Video sayfası"
+  },
+  "featureSpeedUpAds": {
+    "message": "Reklamları sessiz, siyah ve hızlı geç"
+  },
+  "featureTheaterMode": {
+    "message": "Her zaman tiyatro modu"
+  },
+  "featureHideWatchAds": {
+    "message": "Sponsorlu içerikleri gizle"
+  },
+  "groupGeneral": {
+    "message": "Genel"
+  },
+  "featureHideShorts": {
+    "message": "Akışlarda ve aramada Shorts'u gizle"
   },
   "settings": {
     "message": "Ayarlar"

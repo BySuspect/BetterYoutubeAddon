@@ -24,6 +24,18 @@ function createFeatureRow({ id, label }, enabled) {
   return row;
 }
 
+function createFeatureGroup({ label, features }, settings) {
+  const title = document.createElement("h2");
+  title.id = label;
+  title.dataset.i18n = label;
+
+  const group = document.createElement("section");
+  group.className = "group";
+  group.setAttribute("aria-labelledby", label);
+  group.append(title, ...features.map((feature) => createFeatureRow(feature, settings[feature.id])));
+  return group;
+}
+
 async function applyLanguage(setting) {
   await loadLanguage(setting);
   for (const element of document.querySelectorAll("[data-i18n]")) {
@@ -53,7 +65,7 @@ async function init() {
   applyTheme(theme);
 
   byId("features").append(
-    ...FEATURES.map((feature) => createFeatureRow(feature, settings[feature.id])),
+    ...FEATURE_GROUPS.map((group) => createFeatureGroup(group, settings)),
   );
   byId("version").textContent = `v${browser.runtime.getManifest().version}`;
   byId("open-settings").addEventListener("click", () => showSettings(true));

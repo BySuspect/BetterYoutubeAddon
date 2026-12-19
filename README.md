@@ -8,14 +8,32 @@ A Firefox extension that customizes YouTube. Requires Firefox 142 or newer.
 
 Toggle them from the toolbar popup. All of them are on by default.
 
-- **Hide home page recommendations**: removes the recommended videos from the home page.
+**Home page**
+
+- **Hide recommendations**: removes the recommended videos.
 - **Bring back recommendations when signed out**: YouTube leaves the home page empty without an
   account. This fills it with videos from its Music, Gaming, Sports and News pages. It does
   nothing while you are signed in, and takes priority over the switch above.
-- **Hide Shorts**: removes Shorts from the sidebar, feeds and search results.
-- **Simplify the side menu**: removes the sign-in prompt, Shorts, Explore, More from YouTube,
-  the Settings and Report history section, and the footer links. Your own subscriptions and lists
-  stay.
+- **Hide sponsored content**: removes the banner on top and the sponsored cards between videos.
+
+**Side menu**
+
+- One switch each for Shorts, the sign-in prompt, Explore, More from YouTube, Settings and Help,
+  Report history, and the footer links. Your own subscriptions and lists always stay.
+- In layouts where YouTube folds Explore and More from YouTube into a "More" group, the group
+  goes away too.
+
+**Watch page**
+
+- **Mute, black out and speed up ads**: plays video ads at 16x behind a silent black screen and
+  presses Skip as soon as it appears. Your sound and speed come back with the video.
+- **Always use theater mode**: opens every video in theater mode. Leaving it by hand lasts until
+  the next video.
+- **Hide sponsored content**: removes ads beside, below and on top of the video.
+
+**Everywhere**
+
+- **Hide Shorts in feeds and search**: removes Shorts shelves from feeds and search results.
 
 ## Settings
 
@@ -45,10 +63,11 @@ To load it by hand, open `about:debugging#/runtime/this-firefox`, choose
 | `src/content.js` | Marks the YouTube page with the enabled features |
 | `src/content.css` | Styles for each feature |
 | `src/home-feed.js` | Fills the signed-out home page |
+| `src/player.js` | Speeds up ads and turns on theater mode |
 | `src/popup/` | Toolbar popup: feature switches and settings |
 | `src/_locales/` | Translations |
 
-To add a CSS-only feature, add an entry to `src/features.js`, its label to every file in
+To add a CSS-only feature, add an entry to a group in `src/features.js`, its label to every file in
 `src/_locales/`, and a rule scoped to `html[data-by-<id>]` in `src/content.css`. The popup
 switch appears by itself.
 

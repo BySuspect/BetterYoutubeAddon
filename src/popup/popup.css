@@ -74,6 +74,19 @@ main {
   overflow-y: auto;
 }
 
+h2 {
+  margin: 0;
+  padding: 10px 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.group + .group {
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
 .row {
   display: flex;
   align-items: center;

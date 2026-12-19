@@ -2,17 +2,59 @@
   "extensionDescription": {
     "message": "Customize YouTube the way you like it."
   },
+  "groupHome": {
+    "message": "Home page"
+  },
   "featureHideHomeFeed": {
-    "message": "Hide home page recommendations"
+    "message": "Hide recommendations"
   },
   "featureRestoreHomeFeed": {
     "message": "Bring back recommendations when signed out"
   },
-  "featureHideShorts": {
+  "featureHideHomeAds": {
+    "message": "Hide sponsored content"
+  },
+  "groupMenu": {
+    "message": "Side menu"
+  },
+  "featureHideMenuShorts": {
     "message": "Hide Shorts"
   },
-  "featureSimplifyMenu": {
-    "message": "Simplify the side menu"
+  "featureHideMenuSignIn": {
+    "message": "Hide sign-in prompt"
+  },
+  "featureHideMenuExplore": {
+    "message": "Hide Explore"
+  },
+  "featureHideMenuMore": {
+    "message": "Hide More from YouTube"
+  },
+  "featureHideMenuSettings": {
+    "message": "Hide Settings and Help"
+  },
+  "featureHideMenuReport": {
+    "message": "Hide Report history"
+  },
+  "featureHideMenuFooter": {
+    "message": "Hide footer links"
+  },
+  "groupWatch": {
+    "message": "Watch page"
+  },
+  "featureSpeedUpAds": {
+    "message": "Mute, black out and speed up ads"
+  },
+  "featureTheaterMode": {
+    "message": "Always use theater mode"
+  },
+  "featureHideWatchAds": {
+    "message": "Hide sponsored content"
+  },
+  "groupGeneral": {
+    "message": "Everywhere"
+  },
+  "featureHideShorts": {
+    "message": "Hide Shorts in feeds and search"
   },
   "settings": {
     "message": "Settings"

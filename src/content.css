@@ -1,3 +1,5 @@
+/* ---------- Home page ---------- */
+
 /* hide-home-feed: recommended videos and topic chips on the home page,
    except the feed that restore-home-feed builds for signed-out visitors */
 html[data-by-hide-home-feed] ytd-browse[page-subtype="home"]
@@ -5,40 +7,128 @@ html[data-by-hide-home-feed] ytd-browse[page-subtype="home"]
   display: none !important;
 }
 
-/* hide-shorts: sidebar entries, home and subscription shelves, search results */
-html[data-by-hide-shorts] :is(
+/* hide-home-ads: the banner on top and sponsored cards between videos */
+html[data-by-hide-home-ads] ytd-browse[page-subtype="home"] :is(
+  #masthead-ad,
+  ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+  ytd-rich-section-renderer:has(ytd-ad-slot-renderer),
+  ytd-ad-slot-renderer
+) {
+  display: none !important;
+}
+
+/* ---------- Side menu ----------
+   YouTube varies the menu's layout. Explore and More from YouTube are either sections of their
+   own, or entries of a collapsible "More" group inside the Home section. */
+
+/* hide-menu-shorts */
+html[data-by-hide-menu-shorts] :is(
   ytd-guide-entry-renderer:has(a[title="Shorts"]),
-  ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+  ytd-mini-guide-entry-renderer[aria-label="Shorts"]
+) {
+  display: none !important;
+}
+
+/* hide-menu-sign-in */
+html[data-by-hide-menu-sign-in] ytd-guide-signin-promo-renderer {
+  display: none !important;
+}
+
+/* hide-menu-more: links to YouTube's other products */
+html[data-by-hide-menu-more] :is(
+  ytd-guide-section-renderer:not(:has(a[href="/"])):has(a[href="/premium"], a[href^="https://music.youtube.com"], a[href^="https://www.youtubekids.com"]),
+  ytd-guide-collapsible-section-entry-renderer ytd-guide-entry-renderer:has(a:is([href="/premium"], [href="/labs"], [href^="https://"]))
+) {
+  display: none !important;
+}
+
+/* hide-menu-explore: topics differ by region, so this matches whatever is not a known section */
+html[data-by-hide-menu-explore] :is(
+  ytd-guide-section-renderer:not(:has(a:is(
+    [href="/"], [href^="/@"], [href="/feed/channels"], [href="/feed/you"], [href="/feed/history"],
+    [href="/premium"], [href^="https://music.youtube.com"], [href^="https://www.youtubekids.com"],
+    [href="/account"], [href="/reporthistory"]
+  ))),
+  ytd-guide-collapsible-section-entry-renderer:has(a[href="/premium"])
+    #section-items ytd-guide-entry-renderer:not(:has(a:is([href="/premium"], [href="/labs"], [href^="https://"])))
+) {
+  display: none !important;
+}
+
+/* No "More" group: it goes away, or only lists what is still wanted, without the header. */
+html[data-by-hide-menu-explore][data-by-hide-menu-more]
+  ytd-guide-collapsible-section-entry-renderer:has(a[href="/premium"]),
+html:is([data-by-hide-menu-explore], [data-by-hide-menu-more])
+  ytd-guide-collapsible-section-entry-renderer:has(a[href="/premium"]) > #header {
+  display: none !important;
+}
+
+html:is([data-by-hide-menu-explore], [data-by-hide-menu-more])
+  ytd-guide-collapsible-section-entry-renderer:has(a[href="/premium"]) :is(#section-items-wrapper, #section-items) {
+  grid-template-rows: 1fr !important;
+  overflow: visible !important;
+  visibility: visible !important;
+}
+
+/* hide-menu-settings, hide-menu-report: both live in the last section */
+html[data-by-hide-menu-settings]
+  ytd-guide-section-renderer:has(a[href="/reporthistory"])
+  ytd-guide-entry-renderer:not(:has(a[href="/reporthistory"])),
+html[data-by-hide-menu-report] ytd-guide-entry-renderer:has(a[href="/reporthistory"]),
+html[data-by-hide-menu-report]
+  ytd-guide-section-renderer:has(a[href="/reporthistory"]):not(:has(a:not([href="/reporthistory"]))),
+html[data-by-hide-menu-settings][data-by-hide-menu-report]
+  ytd-guide-section-renderer:has(a[href="/reporthistory"]) {
+  display: none !important;
+}
+
+/* hide-menu-footer */
+html[data-by-hide-menu-footer] ytd-guide-renderer #footer {
+  display: none !important;
+}
+
+/* No divider below the last section once everything after it is hidden. */
+html[data-by-hide-menu-explore][data-by-hide-menu-more][data-by-hide-menu-settings][data-by-hide-menu-report]
+  ytd-guide-section-renderer:not(:has(
+    ~ ytd-guide-section-renderer
+    a:is([href="/"], [href^="/@"], [href="/feed/channels"], [href="/feed/you"], [href="/feed/history"])
+  )) {
+  border-bottom: 0 !important;
+}
+
+/* ---------- Watch page ---------- */
+
+/* speed-up-ads: black screen during video ads; player.js mutes, speeds up and skips them.
+   The skip button stays visible. */
+html[data-by-speed-up-ads] #movie_player.ad-showing {
+  background: #000 !important;
+}
+
+html[data-by-speed-up-ads] #movie_player.ad-showing :is(
+  video,
+  .ytp-ad-player-overlay-layout__player-card-container
+) {
+  opacity: 0 !important;
+}
+
+/* hide-watch-ads: ads beside, below and on top of the video */
+html[data-by-hide-watch-ads] ytd-watch-flexy :is(
+  #player-ads,
+  ytd-ad-slot-renderer,
+  ytd-companion-slot-renderer,
+  ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+  .ytp-ad-overlay-container
+) {
+  display: none !important;
+}
+
+/* ---------- Site-wide ---------- */
+
+/* hide-shorts: home and subscription shelves, search results */
+html[data-by-hide-shorts] :is(
   ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
   ytd-reel-shelf-renderer,
   grid-shelf-view-model:has(ytm-shorts-lockup-view-model)
 ) {
   display: none !important;
-}
-
-/* simplify-menu: sign-in prompt, Shorts, Explore, More from YouTube, Report history, footer links.
-   YouTube varies the menu's layout, so this names what stays instead: Home, Subscriptions (with
-   channels) and You (with History). Some layouts put everything in the Home section, so its
-   entries are checked one by one. */
-html[data-by-simplify-menu] :is(
-  ytd-guide-signin-promo-renderer,
-  ytd-guide-entry-renderer:has(a[title="Shorts"]),
-  ytd-mini-guide-entry-renderer[aria-label="Shorts"],
-  :is(ytd-guide-section-renderer, ytd-guide-collapsible-section-entry-renderer):not(:has(
-    a:is([href="/"], [href^="/@"], [href="/feed/channels"], [href="/feed/you"], [href="/feed/history"])
-  )),
-  ytd-guide-section-renderer:has(a[href="/"]) ytd-guide-entry-renderer:not(:has(
-    a:is([href="/"], [href^="/@"], [href="/feed/subscriptions"], [href="/feed/channels"], [href="/feed/you"], [href="/feed/history"])
-  )),
-  ytd-guide-renderer #footer
-) {
-  display: none !important;
-}
-
-/* No divider below the last section that stays. */
-html[data-by-simplify-menu] ytd-guide-section-renderer:not(:has(
-  ~ ytd-guide-section-renderer
-  a:is([href="/"], [href^="/@"], [href="/feed/channels"], [href="/feed/you"], [href="/feed/history"])
-)) {
-  border-bottom: 0 !important;
 }

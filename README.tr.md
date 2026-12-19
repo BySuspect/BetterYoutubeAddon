@@ -8,14 +8,36 @@ YouTube'u özelleştiren bir Firefox eklentisi. Firefox 142 veya daha yenisi ger
 
 Araç çubuğundaki açılır pencereden açılıp kapatılır. Hepsi varsayılan olarak açıktır.
 
-- **Ana sayfa önerilerini gizle**: önerilen videoları ana sayfadan kaldırır.
+**Ana sayfa**
+
+- **Önerileri gizle**: önerilen videoları kaldırır.
 - **Hesap yokken önerileri geri getir**: YouTube, hesap yokken ana sayfayı boş bırakır. Bu
   özellik sayfayı Müzik, Oyun, Spor ve Haberler sayfalarındaki videolarla doldurur. Oturum
   açıkken hiçbir şey yapmaz ve üstteki anahtara göre önceliklidir.
-- **Shorts'u gizle**: Shorts'u kenar çubuğundan, akışlardan ve arama sonuçlarından kaldırır.
-- **Sol menüyü sadeleştir**: oturum açma uyarısını, Shorts'u, Keşfet'i, YouTube'dan daha
-  fazlası'nı, Ayarlar ile Bildirme geçmişi bölümünü ve alt bağlantıları kaldırır. Kendi
-  aboneliklerin ve listelerin kalır.
+- **Sponsorlu içerikleri gizle**: üstteki afişi ve videoların arasındaki sponsorlu kartları
+  kaldırır.
+
+**Sol menü**
+
+- Shorts, oturum açma uyarısı, Keşfet, YouTube'dan daha fazlası, Ayarlar ve Yardım, Bildirme
+  geçmişi ve alt bağlantılar için ayrı birer anahtar vardır. Kendi aboneliklerin ve listelerin
+  her zaman kalır.
+- YouTube'un Keşfet'i ve YouTube'dan daha fazlası'nı "Daha fazla" grubunda topladığı
+  düzenlerde o grup da kalkar.
+
+**Video sayfası**
+
+- **Reklamları sessiz, siyah ve hızlı geç**: video reklamlarını sessiz ve siyah bir ekranın
+  arkasında 16 kat hızda oynatır, Atla düğmesi çıkar çıkmaz basar. Videoyla birlikte kendi ses
+  ve hız ayarın geri gelir.
+- **Her zaman tiyatro modu**: her videoyu tiyatro modunda açar. Elle çıkarsan bir sonraki
+  videoya kadar öyle kalır.
+- **Sponsorlu içerikleri gizle**: videonun yanındaki, altındaki ve üstündeki reklamları kaldırır.
+
+**Genel**
+
+- **Akışlarda ve aramada Shorts'u gizle**: Shorts raflarını akışlardan ve arama sonuçlarından
+  kaldırır.
 
 ## Ayarlar
 
@@ -46,10 +68,11 @@ Elle yüklemek için `about:debugging#/runtime/this-firefox` sayfasını aç,
 | `src/content.js` | YouTube sayfasını açık olan özelliklerle işaretler |
 | `src/content.css` | Her özelliğin stilleri |
 | `src/home-feed.js` | Oturumsuz ana sayfayı doldurur |
+| `src/player.js` | Reklamları hızlandırır, tiyatro modunu açar |
 | `src/popup/` | Araç çubuğu açılır penceresi: özellik anahtarları ve ayarlar |
 | `src/_locales/` | Çeviriler |
 
-Yalnızca CSS gerektiren bir özellik eklemek için `src/features.js` dosyasına bir kayıt,
+Yalnızca CSS gerektiren bir özellik eklemek için `src/features.js` dosyasındaki bir gruba kayıt,
 `src/_locales/` içindeki her dosyaya özelliğin adını, `src/content.css` dosyasına da
 `html[data-by-<id>]` ile sınırlı bir kural ekle. Açılır penceredeki anahtar kendiliğinden
 görünür.
