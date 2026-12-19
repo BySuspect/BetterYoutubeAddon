@@ -5,6 +5,8 @@
   "description": "Firefox extension that customizes YouTube",
   "scripts": {
     "start": "web-ext run --source-dir src --start-url https://www.youtube.com/",
+    "test": "node tests/run.mjs",
+    "test:login": "node tests/login.mjs",
     "lint": "web-ext lint --source-dir src",
     "build": "web-ext build --source-dir src --artifacts-dir dist --overwrite-dest"
   },

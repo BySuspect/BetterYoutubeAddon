@@ -1,0 +1,151 @@
+// Checks the extension on the real YouTube, once per account mode.
+//   npm test                     every account that is set up
+//   npm test -- signed-out free  only these
+// Set SCREENSHOTS to a folder to keep pictures of what was tested.
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { openBrowser } from "./browser.mjs";
+import { ACCOUNTS, profilePath } from "./profiles.mjs";
+
+const VIDEO = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+const EVERYWHERE = [
+  "hide-menu-shorts", "hide-menu-explore", "hide-menu-more", "hide-menu-report", "hide-menu-footer",
+  "theater-mode", "hide-shorts", "hide-promos",
+];
+const ADS = ["hide-home-ads", "speed-up-ads", "hide-watch-ads"];
+const EXPECTED = {
+  "signed-out": [...EVERYWHERE, ...ADS, "restore-home-feed", "hide-menu-sign-in"],
+  free: [...EVERYWHERE, ...ADS, "hide-home-feed", "hide-menu-settings"],
+  premium: [...EVERYWHERE, "hide-home-feed", "hide-menu-settings"],
+};
+const MODES = Object.keys(EXPECTED);
+
+const HOME_GRID = `document.querySelector('ytd-browse[page-subtype="home"] ytd-rich-grid-renderer')`;
+const PLAYER = `document.querySelector("#movie_player")`;
+const PLAYING = `${PLAYER} && !${PLAYER}.classList.contains("ad-showing") && ${PLAYER}.querySelector("video").currentTime > 1`;
+
+// True once <html> carries the attributes of exactly these features.
+function hasFeatures(mode) {
+  const names = JSON.stringify(EXPECTED[mode].map((id) => `data-by-${id}`).sort().join());
+  return `document.documentElement.getAttributeNames()
+    .filter((name) => name.startsWith("data-by-") && name !== "data-by-account").sort().join() === ${names}`;
+}
+
+async function testAccount(mode, browser, check, screenshot) {
+  const popup = await browser.openPopup();
+  await popup.until(`document.getElementById("open-settings").title`);
+  await popup.run(`browser.storage.local.clear().then(() => location.reload()), 1`);
+  await popup.until(`document.getElementById("open-settings").title && document.getElementById("account").textContent`);
+
+  // Account
+  const home = await browser.newPage("https://www.youtube.com/");
+  await home.until(`document.documentElement.hasAttribute("data-by-account")`);
+  const detected = await home.run(`document.documentElement.getAttribute("data-by-account")`);
+  check(`account is detected as ${mode}`, detected === mode, `detected: ${detected}`);
+  if (detected !== mode) return;
+  check("only this mode's features are on", await home.until(hasFeatures(mode)));
+  check("popup follows the detected account", await popup.until(`settings.account === "${mode}"`));
+
+  // Popup groups
+  const groups = `[...document.querySelectorAll("details")]`;
+  check("groups start closed", await popup.run(`${groups}.length === 4 && ${groups}.every((group) => !group.open)`));
+  await screenshot(popup, "popup-closed", 320, 420);
+  await popup.run(`${groups}[0].querySelector("summary").click(), 1`);
+  await popup.until(`${groups}[0].open`);
+  await popup.run(`${groups}[1].querySelector("summary").click(), 1`);
+  check("opening a group closes the others", await popup.until(`${groups}[1].open && !${groups}[0].open`));
+  await screenshot(popup, "popup-open", 320, 420);
+
+  // Home page
+  if (mode === "signed-out") {
+    check("home page is filled", await home.until(
+      `document.querySelectorAll("ytd-rich-grid-renderer[data-by-restored] ytd-rich-item-renderer").length > 8`, 25));
+  } else {
+    check("home page recommendations are hidden", await home.until(
+      `${HOME_GRID} && getComputedStyle(${HOME_GRID}).display === "none"`));
+  }
+
+  // Side menu
+  await home.until(`document.querySelectorAll("ytd-guide-renderer ytd-guide-entry-renderer a[href]").length > 3`, 25);
+  const unwanted = `[...document.querySelectorAll("ytd-guide-renderer ytd-guide-entry-renderer")].filter((entry) =>
+    entry.offsetHeight && entry.querySelector('a[title="Shorts"], a[href="/gaming"], a[href="/premium"], a[href="/reporthistory"]'))`;
+  check("side menu has no unwanted entries", await home.until(`${unwanted}.length === 0`, 5));
+  check("side menu keeps Home and Subscriptions", await home.until(
+    `["/", "/feed/subscriptions"].every((path) => document.querySelector(\`ytd-guide-entry-renderer a[href="\${path}"]\`)?.offsetHeight)`, 5));
+  await screenshot(home, "home");
+
+  // Watch page
+  const watch = await browser.newPage(VIDEO);
+  check("video plays", await watch.until(PLAYING, 60));
+  check("theater mode is on", await watch.until(`document.querySelector("ytd-watch-flexy").hasAttribute("theater")`));
+  const video = `${PLAYER}.querySelector("video")`;
+  if (mode !== "premium") {
+    await watch.run(`${PLAYER}.classList.add("ad-showing"), 1`);
+    check("ads are silent, black and fast", await watch.until(
+      `${video}.muted && ${video}.playbackRate === 16 && getComputedStyle(${video}).opacity === "0"`, 5));
+    await watch.run(`${PLAYER}.classList.remove("ad-showing"), 1`);
+    check("sound and speed come back", await watch.until(`!${video}.muted && ${video}.playbackRate === 1`, 5));
+  }
+  await screenshot(watch, "watch");
+
+  // Developer mode
+  const set = (id, value) => popup.run(`{
+    const input = document.getElementById("${id}");
+    input.type === "checkbox" ? (input.checked = ${JSON.stringify(value)}) : (input.value = ${JSON.stringify(value)});
+    input.dispatchEvent(new Event("change"));
+  } 1`);
+  const modeRow = `document.getElementById("mode-row")`;
+  check("mode choice is hidden at first", await popup.run(`${modeRow}.hidden`));
+  await set("developer-mode", true);
+  check("developer mode shows the mode choice", await popup.until(`!${modeRow}.hidden`));
+  await screenshot(popup, "popup-developer", 320, 420);
+  for (const other of MODES) {
+    await set("mode", other);
+    const rows = JSON.stringify([...EXPECTED[other]].sort().join());
+    const page = await watch.until(hasFeatures(other), 5);
+    const list = await popup.until(
+      `[...document.querySelectorAll("#features .row:not([hidden]) input")].map((input) => input.id).sort().join() === ${rows}`, 5);
+    check(`mode can be set to ${other}`, page && list, `page: ${page}, popup: ${list}`);
+  }
+  await set("developer-mode", false);
+  check("leaving developer mode returns to the detected account", await watch.until(hasFeatures(mode), 5));
+}
+
+const requested = process.argv.slice(2);
+const unknown = requested.filter((mode) => !MODES.includes(mode));
+if (unknown.length > 0) {
+  console.error(`Unknown account: ${unknown.join(", ")}. Choose from ${MODES.join(", ")}.`);
+  process.exit(1);
+}
+
+let failures = 0;
+for (const mode of requested.length > 0 ? requested : MODES) {
+  console.log(`\n${mode}`);
+  if (ACCOUNTS.includes(mode) && !existsSync(profilePath(mode))) {
+    console.log(`  skipped: not set up, run: npm run test:login -- ${mode}`);
+    if (requested.length > 0) failures++;
+    continue;
+  }
+
+  const temporary = mode === "signed-out" && mkdtempSync(join(tmpdir(), "betteryoutube-"));
+  const check = (name, passed, detail) => {
+    if (!passed) failures++;
+    console.log(`  ${passed ? "ok  " : "FAIL"} ${name}${!passed && detail ? ` (${detail})` : ""}`);
+  };
+  const screenshot = async (page, name, width, height) => {
+    const folder = process.env.SCREENSHOTS;
+    if (folder) await page.screenshot(join(folder, `${mode}-${name}.png`), width, height);
+  };
+  let browser;
+  try {
+    browser = await openBrowser(temporary || profilePath(mode));
+    await testAccount(mode, browser, check, screenshot);
+  } catch (error) {
+    check("test run", false, error.message);
+  } finally {
+    await browser?.close();
+    if (temporary) rmSync(temporary, { recursive: true, force: true });
+  }
+}
+process.exit(failures > 0 ? 1 : 0);
