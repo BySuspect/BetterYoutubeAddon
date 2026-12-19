@@ -78,6 +78,7 @@ Elle yüklemek için `about:debugging#/runtime/this-firefox` sayfasını aç,
 | `src/home-feed.js` | Oturumsuz ana sayfayı doldurur |
 | `src/player.js` | Reklamları hızlandırır, tiyatro modunu açar |
 | `src/popup/` | Araç çubuğu açılır penceresi: özellik anahtarları ve ayarlar |
+| `src/resources/` | Resimler, kullanım yerine göre ayrı klasörlerde: `logo/`, `popup/` |
 | `src/_locales/` | Çeviriler |
 | `scripts/changelog.mjs` | Commit başlıklarından changelog oluşturur |
 | `.github/workflows/` | Changelog ve sürüm otomasyonu |

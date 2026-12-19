@@ -72,6 +72,7 @@ To load it by hand, open `about:debugging#/runtime/this-firefox`, choose
 | `src/home-feed.js` | Fills the signed-out home page |
 | `src/player.js` | Speeds up ads and turns on theater mode |
 | `src/popup/` | Toolbar popup: feature switches and settings |
+| `src/resources/` | Images, in one folder per place of use: `logo/`, `popup/` |
 | `src/_locales/` | Translations |
 | `scripts/changelog.mjs` | Builds the changelog from commit titles |
 | `.github/workflows/` | Changelog and release automation |

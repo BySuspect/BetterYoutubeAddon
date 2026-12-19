@@ -126,6 +126,25 @@ select:hover {
   padding: 6px;
 }
 
+/* The icon files only give the shape; the color follows the theme. */
+.icon-button::before {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  background: currentColor;
+  content: "";
+  mask: var(--icon) center / contain no-repeat;
+}
+
+#open-settings {
+  --icon: url("../resources/popup/settings.svg");
+  --icon-size: 20px;
+}
+
+#close-settings {
+  --icon: url("../resources/popup/back.svg");
+  --icon-size: 16px;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
