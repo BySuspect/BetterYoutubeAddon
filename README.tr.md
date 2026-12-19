@@ -10,6 +10,9 @@ Araç çubuğundaki açılır pencereden açılıp kapatılır. Hepsi varsayıla
 
 - **Ana sayfa önerilerini gizle**: önerilen videoları ana sayfadan kaldırır.
 - **Shorts'u gizle**: Shorts'u kenar çubuğundan, akışlardan ve arama sonuçlarından kaldırır.
+- **Sol menüyü sadeleştir**: oturum açma uyarısını, Shorts'u, Keşfet'i, YouTube'dan daha
+  fazlası'nı, Bildirme geçmişi'ni ve alt bağlantıları kaldırır. Kendi aboneliklerin ve
+  listelerin kalır.
 
 ## Ayarlar
 

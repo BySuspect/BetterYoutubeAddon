@@ -8,6 +8,9 @@
   "featureHideShorts": {
     "message": "Shorts'u gizle"
   },
+  "featureSimplifyMenu": {
+    "message": "Sol menüyü sadeleştir"
+  },
   "settings": {
     "message": "Ayarlar"
   },

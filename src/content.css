@@ -13,3 +13,16 @@ html[data-by-hide-shorts] :is(
 ) {
   display: none !important;
 }
+
+/* simplify-menu: sign-in prompt, Shorts, Explore, More from YouTube, Report history, footer links */
+html[data-by-simplify-menu] :is(
+  ytd-guide-signin-promo-renderer,
+  ytd-guide-entry-renderer:has(a[title="Shorts"]),
+  ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+  ytd-guide-section-renderer:has(
+    a:is([href="/gaming"], [href="/premium"], [href="/reporthistory"])
+  ),
+  ytd-guide-renderer #footer
+) {
+  display: none !important;
+}

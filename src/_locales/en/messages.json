@@ -8,6 +8,9 @@
   "featureHideShorts": {
     "message": "Hide Shorts"
   },
+  "featureSimplifyMenu": {
+    "message": "Simplify the side menu"
+  },
   "settings": {
     "message": "Settings"
   },

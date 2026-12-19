@@ -12,6 +12,10 @@ const FEATURES = [
     id: "hide-shorts",
     label: "featureHideShorts",
   },
+  {
+    id: "simplify-menu",
+    label: "featureSimplifyMenu",
+  },
 ];
 
 const DEFAULT_SETTINGS = {
