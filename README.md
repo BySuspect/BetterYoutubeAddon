@@ -43,6 +43,12 @@ The gear button in the popup holds:
 - **Theme**: light or dark. Follows the system until you pick one.
 - **Language**: English or Turkish. Follows the browser by default and falls back to English.
 
+## Install
+
+Download the zip from the [latest release](../../releases/latest). It is not signed, so Firefox
+only loads it temporarily: open `about:debugging#/runtime/this-firefox`, choose **Load Temporary
+Add-on** and pick the zip. It is gone after Firefox restarts.
+
 ## Development
 
 ```bash
@@ -67,6 +73,8 @@ To load it by hand, open `about:debugging#/runtime/this-firefox`, choose
 | `src/player.js` | Speeds up ads and turns on theater mode |
 | `src/popup/` | Toolbar popup: feature switches and settings |
 | `src/_locales/` | Translations |
+| `scripts/changelog.mjs` | Builds the changelog from commit titles |
+| `.github/workflows/` | Changelog and release automation |
 
 To add a CSS-only feature, add an entry to a group in `src/features.js`, its label to every file in
 `src/_locales/`, and a rule scoped to `html[data-by-<id>]` in `src/content.css`. The popup
@@ -74,6 +82,11 @@ switch appears by itself.
 
 To add a language, create `src/_locales/<code>/messages.json` and list it in
 `src/popup/i18n.js`.
+
+## Releases
+
+Every push to `main` updates `CHANGELOG.md`. If the version in `src/manifest.json` has no release
+yet, it is also built and published as a zip.
 
 ## License
 

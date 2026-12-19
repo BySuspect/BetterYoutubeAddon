@@ -49,6 +49,12 @@ Açılır penceredeki çark düğmesinde şunlar bulunur:
 - **Dil**: İngilizce veya Türkçe. Varsayılan olarak tarayıcının dilini izler, o dil yoksa
   İngilizce kullanılır.
 
+## Kurulum
+
+[Son sürümdeki](../../releases/latest) zip dosyasını indir. İmzalı olmadığı için Firefox onu
+yalnızca geçici olarak yükler: `about:debugging#/runtime/this-firefox` sayfasını aç, **Geçici
+Eklenti Yükle** seçeneğine tıkla ve zip dosyasını seç. Firefox yeniden başlayınca kalkar.
+
 ## Geliştirme
 
 ```bash
@@ -73,6 +79,8 @@ Elle yüklemek için `about:debugging#/runtime/this-firefox` sayfasını aç,
 | `src/player.js` | Reklamları hızlandırır, tiyatro modunu açar |
 | `src/popup/` | Araç çubuğu açılır penceresi: özellik anahtarları ve ayarlar |
 | `src/_locales/` | Çeviriler |
+| `scripts/changelog.mjs` | Commit başlıklarından changelog oluşturur |
+| `.github/workflows/` | Changelog ve sürüm otomasyonu |
 
 Yalnızca CSS gerektiren bir özellik eklemek için `src/features.js` dosyasındaki bir gruba kayıt,
 `src/_locales/` içindeki her dosyaya özelliğin adını, `src/content.css` dosyasına da
@@ -81,6 +89,11 @@ görünür.
 
 Yeni bir dil eklemek için `src/_locales/<kod>/messages.json` dosyasını oluştur ve dili
 `src/popup/i18n.js` listesine ekle.
+
+## Sürümler
+
+`main` dalına her gönderimde `CHANGELOG.md` güncellenir. `src/manifest.json` dosyasındaki sürüm
+henüz yayınlanmamışsa derlenip zip olarak da yayınlanır.
 
 ## Lisans
 

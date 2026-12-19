@@ -1,0 +1,48 @@
+name: Release
+
+# Publishes a release when the version in src/manifest.json has none yet.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check whether this version is released
+        id: check
+        run: |
+          tag="v$(jq -r .version src/manifest.json)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[].tag_name' > tags.txt; then
+            grep -qxF "$tag" tags.txt && echo "new=false" >> "$GITHUB_OUTPUT" || echo "new=true" >> "$GITHUB_OUTPUT"
+          else
+            exit 1
+          fi
+          rm tags.txt
+      - uses: actions/setup-node@v7
+        if: steps.check.outputs.new == 'true'
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build and publish
+        if: steps.check.outputs.new == 'true'
+        env:
+          TAG: ${{ steps.check.outputs.tag }}
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          node scripts/changelog.mjs --current > notes.md
+          gh release create "$TAG" dist/*.zip --target "$GITHUB_SHA" --title "BetterYoutube $TAG" --notes-file notes.md
