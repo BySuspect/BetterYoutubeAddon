@@ -5,6 +5,9 @@
   "featureHideHomeFeed": {
     "message": "Hide home page recommendations"
   },
+  "featureRestoreHomeFeed": {
+    "message": "Bring back recommendations when signed out"
+  },
   "featureHideShorts": {
     "message": "Hide Shorts"
   },

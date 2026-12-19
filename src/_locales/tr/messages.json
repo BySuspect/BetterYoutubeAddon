@@ -5,6 +5,9 @@
   "featureHideHomeFeed": {
     "message": "Ana sayfa önerilerini gizle"
   },
+  "featureRestoreHomeFeed": {
+    "message": "Hesap yokken önerileri geri getir"
+  },
   "featureHideShorts": {
     "message": "Shorts'u gizle"
   },

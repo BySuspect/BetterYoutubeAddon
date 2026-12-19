@@ -9,6 +9,10 @@ const FEATURES = [
     label: "featureHideHomeFeed",
   },
   {
+    id: "restore-home-feed",
+    label: "featureRestoreHomeFeed",
+  },
+  {
     id: "hide-shorts",
     label: "featureHideShorts",
   },

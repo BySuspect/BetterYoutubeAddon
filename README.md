@@ -9,6 +9,9 @@ A Firefox extension that customizes YouTube. Requires Firefox 142 or newer.
 Toggle them from the toolbar popup. All of them are on by default.
 
 - **Hide home page recommendations**: removes the recommended videos from the home page.
+- **Bring back recommendations when signed out**: YouTube leaves the home page empty without an
+  account. This fills it with videos from its Music, Gaming, Sports and News pages. It does
+  nothing while you are signed in, and takes priority over the switch above.
 - **Hide Shorts**: removes Shorts from the sidebar, feeds and search results.
 - **Simplify the side menu**: removes the sign-in prompt, Shorts, Explore, More from YouTube,
   Report history and the footer links. Your own subscriptions and lists stay.
@@ -40,6 +43,7 @@ To load it by hand, open `about:debugging#/runtime/this-firefox`, choose
 | `src/features.js` | Feature list and settings, shared by the page script and popup |
 | `src/content.js` | Marks the YouTube page with the enabled features |
 | `src/content.css` | Styles for each feature |
+| `src/home-feed.js` | Fills the signed-out home page |
 | `src/popup/` | Toolbar popup: feature switches and settings |
 | `src/_locales/` | Translations |
 

@@ -9,6 +9,9 @@ YouTube'u özelleştiren bir Firefox eklentisi. Firefox 142 veya daha yenisi ger
 Araç çubuğundaki açılır pencereden açılıp kapatılır. Hepsi varsayılan olarak açıktır.
 
 - **Ana sayfa önerilerini gizle**: önerilen videoları ana sayfadan kaldırır.
+- **Hesap yokken önerileri geri getir**: YouTube, hesap yokken ana sayfayı boş bırakır. Bu
+  özellik sayfayı Müzik, Oyun, Spor ve Haberler sayfalarındaki videolarla doldurur. Oturum
+  açıkken hiçbir şey yapmaz ve üstteki anahtara göre önceliklidir.
 - **Shorts'u gizle**: Shorts'u kenar çubuğundan, akışlardan ve arama sonuçlarından kaldırır.
 - **Sol menüyü sadeleştir**: oturum açma uyarısını, Shorts'u, Keşfet'i, YouTube'dan daha
   fazlası'nı, Bildirme geçmişi'ni ve alt bağlantıları kaldırır. Kendi aboneliklerin ve
@@ -42,6 +45,7 @@ Elle yüklemek için `about:debugging#/runtime/this-firefox` sayfasını aç,
 | `src/features.js` | Özellik listesi ve ayarlar; sayfa betiği ve açılır pencere ortak kullanır |
 | `src/content.js` | YouTube sayfasını açık olan özelliklerle işaretler |
 | `src/content.css` | Her özelliğin stilleri |
+| `src/home-feed.js` | Oturumsuz ana sayfayı doldurur |
 | `src/popup/` | Araç çubuğu açılır penceresi: özellik anahtarları ve ayarlar |
 | `src/_locales/` | Çeviriler |
 

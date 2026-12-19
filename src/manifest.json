@@ -15,6 +15,12 @@
       "css": ["content.css"],
       "js": ["features.js", "content.js"],
       "run_at": "document_start"
+    },
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["home-feed.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ],
   "action": {
