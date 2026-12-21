@@ -33,7 +33,8 @@ version. Nothing about your account leaves the browser.
   only Home.
 - **Hide the lists under You and Subscriptions**: the menu keeps only Home, You and
   Subscriptions, as plain links without expand arrows. In the narrow bar, resting the pointer on
-  them no longer opens their lists either. History, playlists and your channels are one click
+  them no longer opens their lists either. With YouTube Premium, where YouTube shows them as
+  headings, they look the same as without it. History, playlists and your channels are one click
   away on those pages.
 - One switch each for Shorts, the sign-in prompt, Explore, More from YouTube, Settings and Help,
   Report history, and the footer links.
@@ -128,6 +129,7 @@ account's profile, so you are signed in. The copy is thrown away when Firefox cl
 | `src/content.css` | Styles for each feature |
 | `src/account.js` | Detects the account mode |
 | `src/resume.js`, `src/resume-store.js` | Save and restore video positions |
+| `src/menu.js` | Makes You and Subscriptions plain links in every menu layout |
 | `src/home-feed.js` | Fills the signed-out home page |
 | `src/player.js` | Speeds up ads and turns on theater mode |
 | `src/popup/` | Toolbar popup: feature switches and settings |

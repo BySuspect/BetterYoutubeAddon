@@ -93,8 +93,9 @@ async function testAccount(mode, browser, check, screenshot) {
     await home.run(`[...document.querySelectorAll("ytd-guide-entry-renderer a[href]")].filter((link) => link.offsetHeight).map((link) => link.getAttribute("href")).join(" ")`).catch(() => ""));
   const listed = `[...document.querySelectorAll("ytd-guide-renderer ytd-guide-section-renderer")]
     .filter((section) => section.querySelector('a[href="/feed/you"], a[href="/feed/subscriptions"]'))
-    .flatMap((section) => [...section.querySelectorAll("ytd-guide-entry-renderer, #expander-collapser-button")])
-    .filter((item) => item.offsetHeight && !["/", "/feed/you", "/feed/subscriptions"].includes(item.querySelector("a")?.getAttribute("href")))`;
+    .flatMap((section) => [...section.querySelectorAll("ytd-guide-entry-renderer, #expander-collapser-button, .arrow-icon")])
+    .filter((item) => item.offsetHeight && (item.matches(".arrow-icon") ||
+      !["/", "/feed/you", "/feed/subscriptions"].includes(item.querySelector("a")?.getAttribute("href"))))`;
   check("You and Subscriptions show no lists or arrows", await home.until(`${listed}.length === 0`, 5),
     await home.run(`${listed}.map((item) => item.querySelector("a")?.getAttribute("href") ?? item.id).join(" ")`).catch(() => ""));
   await screenshot(home, "home");
@@ -117,13 +118,16 @@ async function testAccount(mode, browser, check, screenshot) {
   if (mode !== "signed-out") {
     // The narrow bar, shown while the menu is closed, opens the same lists on hover.
     await setMenu(home, false);
-    const youIcon = `ytd-mini-guide-entry-renderer:has(a[href="/feed/you"])`;
-    await home.until(`document.querySelector('${youIcon}')?.offsetHeight`, 10);
-    await home.hover(youIcon);
-    const popup = `[...document.querySelectorAll("ytd-popup-container tp-yt-iron-dropdown")].find((menu) =>
-      !menu.hasAttribute("aria-hidden") && menu.querySelector('a[href="/feed/history"]'))`;
-    check("hovering You opens no list", await home.until(`${popup} && !${popup}.offsetHeight`, 10),
-      await home.run(`String(${popup}?.offsetHeight)`).catch(() => ""));
+    for (const [name, path, link] of [["You", "/feed/you", 'a[href="/feed/history"]'], ["Subscriptions", "/feed/subscriptions", 'a[href^="/@"]']]) {
+      const icon = `ytd-mini-guide-entry-renderer:has(a[href="${path}"])`;
+      await home.until(`document.querySelector('${icon}')?.offsetHeight`, 10);
+      await home.hover(icon);
+      const popup = `[...document.querySelectorAll("ytd-popup-container tp-yt-iron-dropdown")].find((menu) =>
+        !menu.hasAttribute("aria-hidden") && menu.querySelector('${link}'))`;
+      check(`hovering ${name} opens no list`, await home.until(`${popup} && !${popup}.offsetHeight`, 10),
+        await home.run(`String(${popup}?.offsetHeight)`).catch(() => ""));
+      await home.hover("#logo");
+    }
     await setMenu(home, true);
   }
 

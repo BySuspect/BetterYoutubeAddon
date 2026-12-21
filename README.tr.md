@@ -35,7 +35,8 @@ Hesabınla ilgili hiçbir bilgi tarayıcıdan çıkmaz.
   menüde yalnızca Ana Sayfa kalır.
 - **Siz ve Abonelikler altındaki listeleri gizle**: menüde yalnızca Ana Sayfa, Siz ve
   Abonelikler kalır; açma okları olmadan tek birer bağlantı olarak. Dar yan çubukta üzerlerine
-  gelince açılan listeler de çıkmaz. Geçmiş, oynatma listeleri ve kanalların bu sayfalardan bir
+  gelince açılan listeler de çıkmaz. YouTube'un onları başlık olarak gösterdiği Premium'da da
+  aynı görünürler. Geçmiş, oynatma listeleri ve kanalların bu sayfalardan bir
   tık uzaklıktadır.
 - Shorts, oturum açma uyarısı, Keşfet, YouTube'dan daha fazlası, Ayarlar ve Yardım, Bildirme
   geçmişi ve alt bağlantılar için ayrı birer anahtar vardır.
@@ -133,6 +134,7 @@ kopyasıyla açar, böylece oturumun açık olur. Kopya Firefox kapanınca silin
 | `src/content.css` | Her özelliğin stilleri |
 | `src/account.js` | Hesap modunu algılar |
 | `src/resume.js`, `src/resume-store.js` | Video konumlarını kaydeder ve geri yükler |
+| `src/menu.js` | Siz ve Abonelikler'i her menü düzeninde düz bağlantı yapar |
 | `src/home-feed.js` | Oturumsuz ana sayfayı doldurur |
 | `src/player.js` | Reklamları hızlandırır, tiyatro modunu açar |
 | `src/popup/` | Araç çubuğu açılır penceresi: özellik anahtarları ve ayarlar |

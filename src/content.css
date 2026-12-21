@@ -41,6 +41,7 @@ html[data-by-hide-menu-lists]
     )),
     ytd-guide-collapsible-entry-renderer,
     ytd-guide-collapsible-section-entry-renderer #expander-collapser-button,
+    ytd-guide-collapsible-section-entry-renderer #header-entry .arrow-icon,
     ytd-guide-collapsible-section-entry-renderer #section-items-wrapper
   ):not(ytd-guide-collapsible-section-entry-renderer:has(a[href="/premium"]) *) {
   display: none !important;
@@ -57,9 +58,31 @@ html[data-by-hide-menu-account-links]
 /* hide-menu-lists, narrow bar: the same lists open as pop-ups when the pointer rests on You or
    Subscriptions. Other pop-ups (such as the account menu) are built differently. */
 html[data-by-hide-menu-lists] ytd-popup-container tp-yt-iron-dropdown:has(
-  yt-sheet-view-model a:is([href="/feed/history"], [href="/feed/channels"])
+  yt-sheet-view-model a:is([href="/feed/history"], [href="/feed/channels"], [href^="/@"], [href^="/channel/"])
 ) {
   display: none !important;
+}
+
+/* hide-menu-lists, layouts with Home, Subscriptions and You in sections of their own (see menu.js):
+   one list without dividers, in the order Home, You, Subscriptions. */
+html[data-by-hide-menu-lists] ytd-guide-renderer #sections {
+  display: flex !important;
+  flex-direction: column;
+}
+
+html[data-by-hide-menu-lists] ytd-guide-renderer ytd-guide-section-renderer:has(a[href="/"]) {
+  order: -2;
+}
+
+html[data-by-hide-menu-lists] ytd-guide-renderer ytd-guide-section-renderer:has(#header-entry a[href="/feed/you"]) {
+  order: -1;
+}
+
+html[data-by-hide-menu-lists] ytd-guide-renderer
+  ytd-guide-section-renderer:is(:has(a[href="/"]), :has(#header-entry a:is([href="/feed/you"], [href="/feed/subscriptions"]))) {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: 0 !important;
 }
 
 /* hide-menu-sign-in */
