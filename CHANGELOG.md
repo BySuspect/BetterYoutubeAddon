@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.0.2 (2026-12-21)
+
+### Added
+
+- Add signing for self-distribution
+- Add video resume with a saved videos list
+- Add browser tests with test accounts
+- Add account modes, developer mode and collapsible groups
+
+### Changed
+
+- Change extension id to better-youtube@shiroko.dev
+- Set version to 0.0.2
+- Move images to resources, grouped by use
+
 ## v0.0.1 (2026-12-19)
 
 ### Added
