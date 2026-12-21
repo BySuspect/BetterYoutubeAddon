@@ -88,6 +88,20 @@ class Page {
     return false;
   }
 
+  // Rests a real pointer on an element, so the page sees a hover.
+  async hover(selector) {
+    const box = JSON.parse(await this.run(`JSON.stringify(document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect())`));
+    const x = Math.round(box.x + box.width / 2);
+    const y = Math.round(box.y + box.height / 2);
+    for (let step = 0; step < 6; step++) {
+      await this.send("input.performActions", {
+        context: this.context,
+        actions: [{ type: "pointer", id: "mouse", actions: [{ type: "pointerMove", x: x + (step % 2), y }] }],
+      });
+      await sleep(300);
+    }
+  }
+
   async screenshot(file, width, height) {
     const clip = width && { type: "box", x: 0, y: 0, width, height };
     const { data } = await this.send("browsingContext.captureScreenshot", {

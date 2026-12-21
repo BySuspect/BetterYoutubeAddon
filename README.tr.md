@@ -34,8 +34,9 @@ Hesabınla ilgili hiçbir bilgi tarayıcıdan çıkmaz.
 - **Abonelikler ve Siz'i gizle** (hesapsız): ikisi de yalnızca oturum açmanı ister, bu yüzden
   menüde yalnızca Ana Sayfa kalır.
 - **Siz ve Abonelikler altındaki listeleri gizle**: menüde yalnızca Ana Sayfa, Siz ve
-  Abonelikler kalır; açma okları olmadan tek birer bağlantı olarak. Geçmiş, oynatma listeleri
-  ve kanalların bu sayfalardan bir tık uzaklıktadır.
+  Abonelikler kalır; açma okları olmadan tek birer bağlantı olarak. Dar yan çubukta üzerlerine
+  gelince açılan listeler de çıkmaz. Geçmiş, oynatma listeleri ve kanalların bu sayfalardan bir
+  tık uzaklıktadır.
 - Shorts, oturum açma uyarısı, Keşfet, YouTube'dan daha fazlası, Ayarlar ve Yardım, Bildirme
   geçmişi ve alt bağlantılar için ayrı birer anahtar vardır.
 - YouTube'un Keşfet'i ve YouTube'dan daha fazlası'nı "Daha fazla" grubunda topladığı

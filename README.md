@@ -32,8 +32,9 @@ version. Nothing about your account leaves the browser.
 - **Hide Subscriptions and You** (signed out): both only ask you to sign in, so the menu keeps
   only Home.
 - **Hide the lists under You and Subscriptions**: the menu keeps only Home, You and
-  Subscriptions, as plain links without expand arrows. History, playlists and your channels
-  are one click away on those pages.
+  Subscriptions, as plain links without expand arrows. In the narrow bar, resting the pointer on
+  them no longer opens their lists either. History, playlists and your channels are one click
+  away on those pages.
 - One switch each for Shorts, the sign-in prompt, Explore, More from YouTube, Settings and Help,
   Report history, and the footer links.
 - In layouts where YouTube folds Explore and More from YouTube into a "More" group, the group

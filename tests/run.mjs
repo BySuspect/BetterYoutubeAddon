@@ -22,6 +22,12 @@ const EXPECTED = {
 const MODES = Object.keys(EXPECTED);
 
 const HOME_GRID = `document.querySelector('ytd-browse[page-subtype="home"] ytd-rich-grid-renderer')`;
+const MENU_OPEN = `document.querySelector('ytd-guide-renderer a[href="/"]')?.offsetHeight > 0`;
+async function setMenu(page, open) {
+  if ((await page.run(MENU_OPEN)) === open) return;
+  await page.run(`document.querySelector("#guide-button button, yt-icon-button#guide-button").click(), 1`);
+  await page.until(open ? MENU_OPEN : `!(${MENU_OPEN})`, 10);
+}
 const PLAYER = `document.querySelector("#movie_player")`;
 const PLAYING = `${PLAYER} && !${PLAYER}.classList.contains("ad-showing") && ${PLAYER}.querySelector("video").currentTime > 1`;
 
@@ -71,8 +77,9 @@ async function testAccount(mode, browser, check, screenshot) {
       `${HOME_GRID} && getComputedStyle(${HOME_GRID}).display === "none"`));
   }
 
-  // Side menu
+  // Side menu. YouTube remembers whether it was left open, so it is opened first.
   await home.until(`document.querySelectorAll("ytd-guide-renderer ytd-guide-entry-renderer a[href]").length > 3`, 25);
+  await setMenu(home, true);
   const unwanted = `[...document.querySelectorAll("ytd-guide-renderer ytd-guide-entry-renderer")].filter((entry) =>
     entry.offsetHeight && entry.querySelector('a[title="Shorts"], a[href="/gaming"], a[href="/premium"], a[href="/reporthistory"]'))`;
   check("side menu has no unwanted entries", await home.until(`${unwanted}.length === 0`, 5));
@@ -91,6 +98,19 @@ async function testAccount(mode, browser, check, screenshot) {
   check("You and Subscriptions show no lists or arrows", await home.until(`${listed}.length === 0`, 5),
     await home.run(`${listed}.map((item) => item.querySelector("a")?.getAttribute("href") ?? item.id).join(" ")`).catch(() => ""));
   await screenshot(home, "home");
+
+  if (mode !== "signed-out") {
+    // The narrow bar, shown while the menu is closed, opens the same lists on hover.
+    await setMenu(home, false);
+    const youIcon = `ytd-mini-guide-entry-renderer:has(a[href="/feed/you"])`;
+    await home.until(`document.querySelector('${youIcon}')?.offsetHeight`, 10);
+    await home.hover(youIcon);
+    const popup = `[...document.querySelectorAll("ytd-popup-container tp-yt-iron-dropdown")].find((menu) =>
+      !menu.hasAttribute("aria-hidden") && menu.querySelector('a[href="/feed/history"]'))`;
+    check("hovering You opens no list", await home.until(`${popup} && !${popup}.offsetHeight`, 10),
+      await home.run(`String(${popup}?.offsetHeight)`).catch(() => ""));
+    await setMenu(home, true);
+  }
 
   // Watch page
   const watch = await browser.newPage(VIDEO);

@@ -54,6 +54,14 @@ html[data-by-hide-menu-account-links]
   display: none !important;
 }
 
+/* hide-menu-lists, narrow bar: the same lists open as pop-ups when the pointer rests on You or
+   Subscriptions. Other pop-ups (such as the account menu) are built differently. */
+html[data-by-hide-menu-lists] ytd-popup-container tp-yt-iron-dropdown:has(
+  yt-sheet-view-model a:is([href="/feed/history"], [href="/feed/channels"])
+) {
+  display: none !important;
+}
+
 /* hide-menu-sign-in */
 html[data-by-hide-menu-sign-in] ytd-guide-signin-promo-renderer {
   display: none !important;
