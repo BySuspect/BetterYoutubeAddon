@@ -21,4 +21,6 @@ export function prepareProfile(path, prefs) {
   writeFileSync(join(path, "user.js"), `${lines.join("\n")}\n`);
   // Left behind by a run that was stopped; see toolkit.startup.max_resumed_crashes.
   rmSync(join(path, ".startup-incomplete"), { force: true });
+  // Firefox caches an extension's files by its version, which stays the same during development.
+  rmSync(join(path, "startupCache"), { recursive: true, force: true });
 }

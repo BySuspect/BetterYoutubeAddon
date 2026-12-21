@@ -3,7 +3,7 @@
 //   npm start -- free|premium      signed in with a test account (see npm run test:login)
 // Signed-in runs use a copy of the test account's profile, so the tests' profile stays as it is.
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ACCOUNTS, profilePath } from "../tests/profiles.mjs";
@@ -24,6 +24,8 @@ if (mode !== "signed-out") {
     console.error(`The ${mode} test account is not set up yet. Run: npm run test:login -- ${mode}`);
     process.exit(1);
   }
+  // Firefox caches an extension's files by its version, which stays the same during development.
+  rmSync(join(profile, "startupCache"), { recursive: true, force: true });
   // The tests mute their profiles; a window to try things in should have sound.
   args.push("--firefox-profile", profile, "--pref", "media.volume_scale=1.0");
 }
