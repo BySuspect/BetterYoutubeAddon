@@ -146,6 +146,11 @@ Each command asks for its value without showing it. A release that was published
 signature gets one on the next run, which can also be started from the Actions tab. To sign on
 your own computer, copy `.env.example` to `.env`, fill in the key and run `npm run sign`.
 
+The extension's id, `better-youtube@shiroko.dev`, stays the same for good: Firefox and
+addons.mozilla.org know the extension by it. To make it public on addons.mozilla.org later,
+remove `update_url` from `src/manifest.json` and sign with `npm run sign -- --channel listed`.
+Each listed version is reviewed by Mozilla first.
+
 ## License
 
 [MIT](LICENSE)

@@ -155,6 +155,11 @@ imzalanır; bu çalıştırma Actions sekmesinden elle de başlatılabilir. Kend
 imzalamak için `.env.example` dosyasını `.env` olarak kopyala, anahtarı doldur ve `npm run sign`
 komutunu çalıştır.
 
+Eklentinin kimliği `better-youtube@shiroko.dev` hiç değişmez: Firefox ve addons.mozilla.org
+eklentiyi onunla tanır. İleride addons.mozilla.org'da herkese açık yayınlamak için
+`src/manifest.json` dosyasından `update_url` satırını kaldır ve `npm run sign -- --channel listed`
+ile imzala. Herkese açık her sürüm önce Mozilla tarafından incelenir.
+
 ## Lisans
 
 [MIT](LICENSE)
