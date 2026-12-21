@@ -89,6 +89,13 @@ function applyTheme(theme) {
 
 const VIEWS = ["home", "settings", "saved-videos"];
 
+// Tabs opened before the extension was installed or updated only get its changes after a reload.
+async function reloadPage() {
+  const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+  if (tab) await browser.tabs.reload(tab.id);
+  window.close();
+}
+
 function showView(name) {
   for (const view of VIEWS) byId(view).hidden = view !== name;
   if (name === "saved-videos") renderSavedVideos();
@@ -162,6 +169,7 @@ async function init() {
   byId("features").append(...FEATURE_GROUPS.map(createFeatureGroup));
   byId("version").textContent = `v${browser.runtime.getManifest().version}`;
   byId("open-settings").addEventListener("click", () => showView("settings"));
+  byId("reload-page").addEventListener("click", reloadPage);
   for (const button of document.querySelectorAll(".back-button")) {
     button.addEventListener("click", () => showView("home"));
   }

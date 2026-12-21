@@ -32,6 +32,9 @@
   "featureHideMenuSettings": {
     "message": "Hide Settings and Help"
   },
+  "featureHideMenuLists": {
+    "message": "Hide the lists under You and Subscriptions"
+  },
   "featureHideMenuReport": {
     "message": "Hide Report history"
   },
@@ -70,6 +73,9 @@
   },
   "featureHidePromos": {
     "message": "Hide YouTube's own promo pop-ups"
+  },
+  "reloadPage": {
+    "message": "Reload the page"
   },
   "settings": {
     "message": "Settings"

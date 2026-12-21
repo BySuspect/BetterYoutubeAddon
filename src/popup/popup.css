@@ -207,6 +207,16 @@ summary::after {
   mask: var(--icon) center / contain no-repeat;
 }
 
+.footer-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+#reload-page {
+  --icon: url("../resources/popup/reload.svg");
+  --icon-size: 18px;
+}
+
 #open-settings {
   --icon: url("../resources/popup/settings.svg");
   --icon-size: 20px;

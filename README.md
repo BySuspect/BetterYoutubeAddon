@@ -29,8 +29,11 @@ version. Nothing about your account leaves the browser.
 
 **Side menu**
 
+- **Hide the lists under You and Subscriptions**: the menu keeps only Home, You and
+  Subscriptions, as plain links without expand arrows. History, playlists and your channels
+  are one click away on those pages.
 - One switch each for Shorts, the sign-in prompt, Explore, More from YouTube, Settings and Help,
-  Report history, and the footer links. Your own subscriptions and lists always stay.
+  Report history, and the footer links.
 - In layouts where YouTube folds Explore and More from YouTube into a "More" group, the group
   goes away too.
 
@@ -60,6 +63,9 @@ The gear button in the popup holds:
 - **Developer mode**: adds a mode choice to the top of the popup, to try the features of another
   account mode. It does not change which account YouTube sees.
 
+Next to the gear, the reload button reloads the current page. YouTube tabs that were open before
+the extension was installed or updated only get its features after a reload.
+
 ## Install
 
 Open the `.xpi` file of the [latest release](../../releases/latest) in Firefox and confirm.
@@ -85,7 +91,8 @@ To load it by hand, open `about:debugging#/runtime/this-firefox`, choose
 
 ### Test accounts
 
-`npm test` runs in a headless Firefox, once per account mode. Without any setup it covers the
+`npm test` runs in headless Firefox, one browser per account mode, all at once (about half a
+minute). Without any setup it covers the
 signed-out mode. For the other two, sign in once by hand in the window these commands open, then
 close it:
 

@@ -31,9 +31,11 @@ Hesabınla ilgili hiçbir bilgi tarayıcıdan çıkmaz.
 
 **Sol menü**
 
+- **Siz ve Abonelikler altındaki listeleri gizle**: menüde yalnızca Ana Sayfa, Siz ve
+  Abonelikler kalır; açma okları olmadan tek birer bağlantı olarak. Geçmiş, oynatma listeleri
+  ve kanalların bu sayfalardan bir tık uzaklıktadır.
 - Shorts, oturum açma uyarısı, Keşfet, YouTube'dan daha fazlası, Ayarlar ve Yardım, Bildirme
-  geçmişi ve alt bağlantılar için ayrı birer anahtar vardır. Kendi aboneliklerin ve listelerin
-  her zaman kalır.
+  geçmişi ve alt bağlantılar için ayrı birer anahtar vardır.
 - YouTube'un Keşfet'i ve YouTube'dan daha fazlası'nı "Daha fazla" grubunda topladığı
   düzenlerde o grup da kalkar.
 
@@ -67,6 +69,9 @@ Açılır penceredeki çark düğmesinde şunlar bulunur:
 - **Geliştirici modu**: açılır pencerenin en üstüne mod seçimi ekler, böylece başka bir hesap
   modunun özellikleri denenebilir. YouTube'un gördüğü hesabı değiştirmez.
 
+Çarkın yanındaki yenile düğmesi açık sayfayı yeniler. Eklenti kurulmadan ya da güncellenmeden
+önce açık olan YouTube sekmeleri, özellikleri ancak yenilendikten sonra alır.
+
 ## Kurulum
 
 [Son sürümdeki](../../releases/latest) `.xpi` dosyasını Firefox'ta aç ve onayla. Mozilla
@@ -92,7 +97,8 @@ Elle yüklemek için `about:debugging#/runtime/this-firefox` sayfasını aç,
 
 ### Test hesapları
 
-`npm test`, ekransız bir Firefox'ta her hesap modu için bir kez çalışır. Kurulum yapmadan
+`npm test`, ekransız Firefox'ta her hesap modu için ayrı bir tarayıcıyla, hepsi aynı anda
+çalışır (yarım dakika kadar sürer). Kurulum yapmadan
 hesapsız modu dener. Diğer ikisi için bu komutların açtığı pencerede bir kez elle oturum aç,
 sonra pencereyi kapat:
 

@@ -10,7 +10,7 @@ import { ACCOUNTS, profilePath } from "./profiles.mjs";
 
 const VIDEO = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 const EVERYWHERE = [
-  "hide-menu-shorts", "hide-menu-explore", "hide-menu-more", "hide-menu-report", "hide-menu-footer",
+  "hide-menu-shorts", "hide-menu-lists", "hide-menu-explore", "hide-menu-more", "hide-menu-report", "hide-menu-footer",
   "theater-mode", "resume-videos", "hide-shorts", "hide-promos",
 ];
 const ADS = ["hide-home-ads", "speed-up-ads", "hide-watch-ads"];
@@ -76,8 +76,17 @@ async function testAccount(mode, browser, check, screenshot) {
   const unwanted = `[...document.querySelectorAll("ytd-guide-renderer ytd-guide-entry-renderer")].filter((entry) =>
     entry.offsetHeight && entry.querySelector('a[title="Shorts"], a[href="/gaming"], a[href="/premium"], a[href="/reporthistory"]'))`;
   check("side menu has no unwanted entries", await home.until(`${unwanted}.length === 0`, 5));
-  check("side menu keeps Home and Subscriptions", await home.until(
-    `["/", "/feed/subscriptions"].every((path) => document.querySelector(\`ytd-guide-entry-renderer a[href="\${path}"]\`)?.offsetHeight)`, 5));
+  // Signed out, YouTube shows You only sometimes.
+  const kept = JSON.stringify(mode === "signed-out" ? ["/", "/feed/subscriptions"] : ["/", "/feed/you", "/feed/subscriptions"]);
+  check("side menu keeps Home, You and Subscriptions", await home.until(
+    `${kept}.every((path) => document.querySelector(\`ytd-guide-entry-renderer a[href="\${path}"]\`)?.offsetHeight)`, 5),
+    await home.run(`[...document.querySelectorAll("ytd-guide-entry-renderer a[href]")].filter((link) => link.offsetHeight).map((link) => link.getAttribute("href")).join(" ")`).catch(() => ""));
+  const listed = `[...document.querySelectorAll("ytd-guide-renderer ytd-guide-section-renderer")]
+    .filter((section) => section.querySelector('a[href="/feed/you"], a[href="/feed/subscriptions"]'))
+    .flatMap((section) => [...section.querySelectorAll("ytd-guide-entry-renderer, #expander-collapser-button")])
+    .filter((item) => item.offsetHeight && !["/", "/feed/you", "/feed/subscriptions"].includes(item.querySelector("a")?.getAttribute("href")))`;
+  check("You and Subscriptions show no lists or arrows", await home.until(`${listed}.length === 0`, 5),
+    await home.run(`${listed}.map((item) => item.querySelector("a")?.getAttribute("href") ?? item.id).join(" ")`).catch(() => ""));
   await screenshot(home, "home");
 
   // Watch page
@@ -140,6 +149,18 @@ async function testAccount(mode, browser, check, screenshot) {
   }
   await set("developer-mode", false);
   check("leaving developer mode returns to the detected account", await watch.until(hasFeatures(mode), 5));
+
+  // Reload button. The test popup is a tab of its own, so it is pointed at the watch page, the
+  // tab opened last.
+  await watch.run(`window.beforeReload = true, 1`);
+  // The click waits a moment, so the answer arrives before the popup closes itself.
+  await popup.run(`browser.tabs.query({}).then((tabs) => {
+    const watchTab = tabs.reduce((last, tab) => (tab.id > last.id ? tab : last));
+    browser.tabs.query = async () => [watchTab];
+    setTimeout(() => document.getElementById("reload-page").click(), 100);
+    return 1;
+  })`);
+  check("reload button reloads the page", await watch.until(`!window.beforeReload && ${PLAYING}`, 60));
 }
 
 const requested = process.argv.slice(2);
@@ -149,33 +170,40 @@ if (unknown.length > 0) {
   process.exit(1);
 }
 
+// Each account has its own browser, so all of them run at once. Each one's results are printed
+// together when it is done.
 let failures = 0;
-for (const mode of requested.length > 0 ? requested : MODES) {
-  console.log(`\n${mode}`);
-  if (ACCOUNTS.includes(mode) && !existsSync(profilePath(mode))) {
-    console.log(`  skipped: not set up, run: npm run test:login -- ${mode}`);
-    if (requested.length > 0) failures++;
-    continue;
-  }
-
-  const temporary = mode === "signed-out" && mkdtempSync(join(tmpdir(), "betteryoutube-"));
+async function runAccount(mode) {
+  const lines = [];
+  const started = Date.now();
   const check = (name, passed, detail) => {
     if (!passed) failures++;
-    console.log(`  ${passed ? "ok  " : "FAIL"} ${name}${!passed && detail ? ` (${detail})` : ""}`);
+    lines.push(`  ${passed ? "ok  " : "FAIL"} ${name}${!passed && detail ? ` (${detail})` : ""}`);
   };
   const screenshot = async (page, name, width, height) => {
     const folder = process.env.SCREENSHOTS;
     if (folder) await page.screenshot(join(folder, `${mode}-${name}.png`), width, height);
   };
-  let browser;
-  try {
-    browser = await openBrowser(temporary || profilePath(mode));
-    await testAccount(mode, browser, check, screenshot);
-  } catch (error) {
-    check("test run", false, error.message);
-  } finally {
-    await browser?.close();
-    if (temporary) rmSync(temporary, { recursive: true, force: true });
+
+  if (ACCOUNTS.includes(mode) && !existsSync(profilePath(mode))) {
+    lines.push(`  skipped: not set up, run: npm run test:login -- ${mode}`);
+    if (requested.length > 0) failures++;
+  } else {
+    const temporary = mode === "signed-out" && mkdtempSync(join(tmpdir(), "betteryoutube-"));
+    let browser;
+    try {
+      browser = await openBrowser(temporary || profilePath(mode));
+      await testAccount(mode, browser, check, screenshot);
+    } catch (error) {
+      check("test run", false, error.message);
+    } finally {
+      await browser?.close();
+      if (temporary) rmSync(temporary, { recursive: true, force: true });
+    }
   }
+  const seconds = Math.round((Date.now() - started) / 1000);
+  console.log(`\n${mode} (${seconds} s)\n${lines.join("\n")}`);
 }
+
+await Promise.all((requested.length > 0 ? requested : MODES).map(runAccount));
 process.exit(failures > 0 ? 1 : 0);

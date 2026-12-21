@@ -32,6 +32,9 @@
   "featureHideMenuSettings": {
     "message": "Ayarlar ve Yardım'ı gizle"
   },
+  "featureHideMenuLists": {
+    "message": "Siz ve Abonelikler altındaki listeleri gizle"
+  },
   "featureHideMenuReport": {
     "message": "Bildirme geçmişi'ni gizle"
   },
@@ -70,6 +73,9 @@
   },
   "featureHidePromos": {
     "message": "YouTube'un tanıtım pencerelerini gizle"
+  },
+  "reloadPage": {
+    "message": "Sayfayı yenile"
   },
   "settings": {
     "message": "Ayarlar"

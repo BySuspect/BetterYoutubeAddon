@@ -29,6 +29,23 @@ html[data-by-hide-menu-shorts] :is(
   display: none !important;
 }
 
+/* hide-menu-lists: You and Subscriptions stay as single links, without what is listed under them
+   (history, playlists, channels, ...) and without their expand arrows. YouTube's "More" group is
+   left to hide-menu-explore and hide-menu-more. */
+html[data-by-hide-menu-lists]
+  ytd-guide-section-renderer:has(a:is([href="/feed/you"], [href="/feed/subscriptions"]))
+  :is(
+    ytd-guide-entry-renderer:has(> a:is(
+      [href^="/feed/"]:not([href="/feed/you"], [href="/feed/subscriptions"]),
+      [href^="/playlist"], [href^="/@"], [href^="/channel/"], [href^="/create_channel"]
+    )),
+    ytd-guide-collapsible-entry-renderer,
+    ytd-guide-collapsible-section-entry-renderer #expander-collapser-button,
+    ytd-guide-collapsible-section-entry-renderer #section-items-wrapper
+  ):not(ytd-guide-collapsible-section-entry-renderer:has(a[href="/premium"]) *) {
+  display: none !important;
+}
+
 /* hide-menu-sign-in */
 html[data-by-hide-menu-sign-in] ytd-guide-signin-promo-renderer {
   display: none !important;
