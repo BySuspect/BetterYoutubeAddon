@@ -44,6 +44,10 @@ Hesabınla ilgili hiçbir bilgi tarayıcıdan çıkmaz.
   ve hız ayarın geri gelir.
 - **Her zaman tiyatro modu**: her videoyu tiyatro modunda açar. Elle çıkarsan bir sonraki
   videoya kadar öyle kalır.
+- **Videolara kaldığın yerden devam et**: bir videoyu nerede bıraktığını kaydeder ve bir dahaki
+  sefere oradan devam eder. Shorts'a, canlı yayınlara ve başlangıç zamanı içeren bağlantılara
+  dokunmaz. Konumlar bilgisayarında 14 gün, sayı sınırı olmadan saklanır. Özellik açıkken
+  yanındaki liste düğmesi kayıtlı videoları gösterir; oradan tek tek silebilirsin.
 - **Sponsorlu içerikleri gizle**: videonun yanındaki, altındaki ve üstündeki reklamları kaldırır.
 
 **Genel**
@@ -107,6 +111,7 @@ adını yaz: `npm test -- premium`.
 | `src/content.js` | YouTube sayfasını açık olan özelliklerle işaretler |
 | `src/content.css` | Her özelliğin stilleri |
 | `src/account.js` | Hesap modunu algılar |
+| `src/resume.js`, `src/resume-store.js` | Video konumlarını kaydeder ve geri yükler |
 | `src/home-feed.js` | Oturumsuz ana sayfayı doldurur |
 | `src/player.js` | Reklamları hızlandırır, tiyatro modunu açar |
 | `src/popup/` | Araç çubuğu açılır penceresi: özellik anahtarları ve ayarlar |

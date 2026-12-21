@@ -19,7 +19,7 @@ function setText(element, key) {
   element.textContent = translate(key);
 }
 
-function createFeatureRow({ id, label }) {
+function createFeatureRow({ id, label, view }) {
   const name = document.createElement("span");
   name.dataset.i18n = label;
 
@@ -33,7 +33,21 @@ function createFeatureRow({ id, label }) {
 
   const row = document.createElement("label");
   row.className = "row";
-  row.append(name, toggle);
+  row.append(name);
+  if (view) {
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "icon-button view-button";
+    open.dataset.i18nLabel = byId(view).querySelector("h1").dataset.i18n;
+    open.hidden = !toggle.checked;
+    open.addEventListener("click", (event) => {
+      event.preventDefault(); // keep the click from reaching the switch
+      showView(view);
+    });
+    toggle.addEventListener("change", () => (open.hidden = !toggle.checked));
+    row.append(open);
+  }
+  row.append(toggle);
   return row;
 }
 
@@ -73,10 +87,61 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
 }
 
-function showSettings(open) {
-  byId("home").hidden = open;
-  byId("settings").hidden = !open;
-  byId(open ? "close-settings" : "open-settings").focus();
+const VIEWS = ["home", "settings", "saved-videos"];
+
+function showView(name) {
+  for (const view of VIEWS) byId(view).hidden = view !== name;
+  if (name === "saved-videos") renderSavedVideos();
+  byId(name).querySelector("header button, footer button")?.focus();
+}
+
+function formatTime(seconds) {
+  const pad = (number) => String(number).padStart(2, "0");
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const rest = pad(seconds % 60);
+  return hours > 0 ? `${hours}:${pad(minutes)}:${rest}` : `${minutes}:${rest}`;
+}
+
+function formatAge(time) {
+  const format = new Intl.RelativeTimeFormat(document.documentElement.lang, { numeric: "auto" });
+  const minutes = Math.round((time - Date.now()) / 60000);
+  if (minutes > -60) return format.format(minutes, "minute");
+  if (minutes > -1440) return format.format(Math.round(minutes / 60), "hour");
+  return format.format(Math.round(minutes / 1440), "day");
+}
+
+async function renderSavedVideos() {
+  const videos = await listResumes();
+  const items = videos.map((video) => {
+    const link = document.createElement("a");
+    link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`;
+    link.target = "_blank";
+    link.textContent = video.title;
+    link.title = video.title;
+
+    const meta = document.createElement("div");
+    meta.className = "saved-meta";
+    meta.textContent = `${formatTime(video.time)} / ${formatTime(video.duration)} · ${formatAge(video.updatedAt)}`;
+
+    const text = document.createElement("div");
+    text.className = "saved-text";
+    text.append(link, meta);
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "icon-button delete-button";
+    remove.title = translate("deleteVideo");
+    remove.setAttribute("aria-label", `${translate("deleteVideo")}: ${video.title}`);
+    remove.addEventListener("click", () => removeResume(video.id));
+
+    const item = document.createElement("li");
+    item.dataset.id = video.id;
+    item.append(text, remove);
+    return item;
+  });
+  byId("saved-list").replaceChildren(...items);
+  byId("saved-empty").hidden = items.length > 0;
 }
 
 function bindSelect(id, key, value, apply) {
@@ -96,14 +161,19 @@ async function init() {
 
   byId("features").append(...FEATURE_GROUPS.map(createFeatureGroup));
   byId("version").textContent = `v${browser.runtime.getManifest().version}`;
-  byId("open-settings").addEventListener("click", () => showSettings(true));
-  byId("close-settings").addEventListener("click", () => showSettings(false));
+  byId("open-settings").addEventListener("click", () => showView("settings"));
+  for (const button of document.querySelectorAll(".back-button")) {
+    button.addEventListener("click", () => showView("home"));
+  }
 
   for (const [code, name] of Object.entries(LANGUAGES)) {
     byId("language").add(new Option(name, code));
   }
   bindSelect("theme", "theme", theme, applyTheme);
-  bindSelect("language", "language", settings.language, applyLanguage);
+  bindSelect("language", "language", settings.language, async (language) => {
+    await applyLanguage(language);
+    if (!byId("saved-videos").hidden) renderSavedVideos();
+  });
   bindSelect("mode", "modeOverride", settings.modeOverride, applyMode);
 
   const developerMode = byId("developer-mode");
@@ -114,11 +184,16 @@ async function init() {
   });
 
   // A YouTube tab may detect the account while the popup is open.
-  browser.storage.local.onChanged.addListener(({ account }) => {
-    if (!account) return;
-    settings.account = account.newValue;
-    applyMode();
+  browser.storage.local.onChanged.addListener((changes) => {
+    if (changes.account) {
+      settings.account = changes.account.newValue;
+      applyMode();
+    }
+    const resumeChanged = Object.keys(changes).some((key) => key.startsWith(RESUME_PREFIX));
+    if (resumeChanged && !byId("saved-videos").hidden) renderSavedVideos();
   });
+
+  listResumes(); // deletes positions older than 14 days
 
   applyMode();
   await applyLanguage(settings.language);

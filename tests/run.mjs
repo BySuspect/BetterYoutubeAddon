@@ -11,7 +11,7 @@ import { ACCOUNTS, profilePath } from "./profiles.mjs";
 const VIDEO = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 const EVERYWHERE = [
   "hide-menu-shorts", "hide-menu-explore", "hide-menu-more", "hide-menu-report", "hide-menu-footer",
-  "theater-mode", "hide-shorts", "hide-promos",
+  "theater-mode", "resume-videos", "hide-shorts", "hide-promos",
 ];
 const ADS = ["hide-home-ads", "speed-up-ads", "hide-watch-ads"];
 const EXPECTED = {
@@ -32,11 +32,16 @@ function hasFeatures(mode) {
     .filter((name) => name.startsWith("data-by-") && name !== "data-by-account").sort().join() === ${names}`;
 }
 
+// Changes storage from the popup, then reloads it and waits for the new page.
+async function reloadPopup(popup, change) {
+  await popup.run(`window.stale = true; ${change}.then(() => location.reload()), 1`);
+  await popup.until(`!window.stale && document.getElementById("open-settings").title && document.getElementById("account").textContent`);
+}
+
 async function testAccount(mode, browser, check, screenshot) {
   const popup = await browser.openPopup();
   await popup.until(`document.getElementById("open-settings").title`);
-  await popup.run(`browser.storage.local.clear().then(() => location.reload()), 1`);
-  await popup.until(`document.getElementById("open-settings").title && document.getElementById("account").textContent`);
+  await reloadPopup(popup, "browser.storage.local.clear()");
 
   // Account
   const home = await browser.newPage("https://www.youtube.com/");
@@ -88,6 +93,31 @@ async function testAccount(mode, browser, check, screenshot) {
     check("sound and speed come back", await watch.until(`!${video}.muted && ${video}.playbackRate === 1`, 5));
   }
   await screenshot(watch, "watch");
+
+  // Resume
+  const VIDEO_ID = new URL(VIDEO).searchParams.get("v");
+  const saved = `browser.storage.local.get("resume:${VIDEO_ID}").then((all) => all["resume:${VIDEO_ID}"]?.time ?? 0)`;
+  await watch.run(`${video}.currentTime = 60, ${video}.pause(), 1`);
+  check("position is saved", await popup.until(`${saved}.then((time) => time >= 59)`, 10));
+  await watch.goto(VIDEO);
+  check("video continues where it was left", await watch.until(`${PLAYING} && ${video}.currentTime >= 59`, 60));
+
+  const old = { id: "aaaaaaaaaaa", title: "Old", time: 30, duration: 100, updatedAt: Date.now() - 15 * 86400000 };
+  await reloadPopup(popup, `browser.storage.local.set({ "resume:${old.id}": ${JSON.stringify(old)} })`);
+  await popup.run(`[...document.querySelectorAll("details")][2].querySelector("summary").click(), 1`);
+  const listButton = `document.querySelector("#resume-videos").closest(".row").querySelector(".view-button")`;
+  check("saved videos button shows while the feature is on", await popup.until(`!${listButton}.hidden`));
+  await popup.run(`${listButton}.click(), 1`);
+  const items = `[...document.querySelectorAll("#saved-list li")].map((item) => item.dataset.id).join()`;
+  check("saved videos are listed", await popup.until(`${items} === "${VIDEO_ID}"`, 5));
+  check("positions older than 14 days are deleted", await popup.until(`browser.storage.local.get("resume:${old.id}").then((all) => !all["resume:${old.id}"])`, 5));
+  await screenshot(popup, "popup-saved", 320, 420);
+  await popup.run(`document.querySelector("#saved-list .delete-button").click(), 1`);
+  check("a saved video can be deleted", await popup.until(`${items} === "" && !document.getElementById("saved-empty").hidden`, 5));
+  const playedTo = await watch.run(`${video}.play(), ${video}.currentTime`);
+  await watch.until(`${video}.currentTime > ${playedTo} + 4`, 10);
+  check("it stays deleted while the video plays on", await popup.run(`${saved}.then((time) => time === 0)`));
+  await popup.run(`document.querySelector("#saved-videos .back-button").click(), 1`);
 
   // Developer mode
   const set = (id, value) => popup.run(`{

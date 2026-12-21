@@ -47,6 +47,18 @@
   "featureTheaterMode": {
     "message": "Her zaman tiyatro modu"
   },
+  "featureResumeVideos": {
+    "message": "Videolara kaldığın yerden devam et"
+  },
+  "savedVideos": {
+    "message": "Kayıtlı videolar"
+  },
+  "savedVideosEmpty": {
+    "message": "Kayıtlı video yok. Konumlar 14 gün saklanır."
+  },
+  "deleteVideo": {
+    "message": "Sil"
+  },
   "featureHideWatchAds": {
     "message": "Sponsorlu içerikleri gizle"
   },

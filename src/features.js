@@ -9,7 +9,8 @@ const PREMIUM = "premium";
 // default. Shared by the content script and the popup.
 // While a feature is on, <html> carries a `data-by-<id>` attribute that content.css and the page
 // scripts look for. `label` is a message key in _locales. `modes` lists the account modes a
-// feature makes sense in; without it, the feature works in all of them.
+// feature makes sense in; without it, the feature works in all of them. `view` adds a button that
+// opens that screen of the popup while the feature is on.
 const FEATURE_GROUPS = [
   {
     label: "groupHome",
@@ -36,6 +37,7 @@ const FEATURE_GROUPS = [
     features: [
       { id: "speed-up-ads", label: "featureSpeedUpAds", modes: [SIGNED_OUT, FREE] },
       { id: "theater-mode", label: "featureTheaterMode" },
+      { id: "resume-videos", label: "featureResumeVideos", view: "saved-videos" },
       { id: "hide-watch-ads", label: "featureHideWatchAds", modes: [SIGNED_OUT, FREE] },
     ],
   },

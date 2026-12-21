@@ -78,6 +78,66 @@ details {
   border-bottom: 1px solid var(--border);
 }
 
+#saved-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#saved-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.saved-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.saved-text a {
+  display: -webkit-box;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.saved-text a:hover {
+  text-decoration: underline;
+}
+
+.saved-meta,
+.empty {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.empty {
+  margin: 24px 0;
+  text-align: center;
+}
+
+.row .view-button {
+  margin-left: auto;
+  padding: 4px;
+}
+
+.view-button {
+  --icon: url("../resources/popup/list.svg");
+  --icon-size: 16px;
+}
+
+.delete-button {
+  --icon: url("../resources/popup/delete.svg");
+  --icon-size: 16px;
+  flex: none;
+  padding: 6px;
+}
+
 summary {
   --icon: url("../resources/popup/chevron.svg");
   --icon-size: 16px;
@@ -152,7 +212,7 @@ summary::after {
   --icon-size: 20px;
 }
 
-#close-settings {
+.back-button {
   --icon: url("../resources/popup/back.svg");
   --icon-size: 16px;
 }

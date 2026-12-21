@@ -5,6 +5,7 @@
     <title>BetterYoutube</title>
     <link rel="stylesheet" href="popup.css">
     <script src="../features.js" defer></script>
+    <script src="../resume-store.js" defer></script>
     <script src="i18n.js" defer></script>
     <script src="popup.js" defer></script>
   </head>
@@ -34,7 +35,7 @@
 
     <section id="settings" class="view" hidden>
       <header>
-        <button id="close-settings" class="icon-button" type="button" data-i18n-label="back"></button>
+        <button class="icon-button back-button" type="button" data-i18n-label="back"></button>
         <h1 data-i18n="settings"></h1>
       </header>
       <main>
@@ -55,6 +56,17 @@
           <span data-i18n="developerMode"></span>
           <input id="developer-mode" class="switch" type="checkbox" role="switch">
         </label>
+      </main>
+    </section>
+
+    <section id="saved-videos" class="view" hidden>
+      <header>
+        <button class="icon-button back-button" type="button" data-i18n-label="back"></button>
+        <h1 data-i18n="savedVideos"></h1>
+      </header>
+      <main>
+        <p id="saved-empty" class="empty" data-i18n="savedVideosEmpty" hidden></p>
+        <ul id="saved-list"></ul>
       </main>
     </section>
   </body>

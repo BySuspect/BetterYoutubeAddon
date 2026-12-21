@@ -40,6 +40,10 @@ version. Nothing about your account leaves the browser.
   skips them as soon as YouTube's Skip button appears. Your sound and speed come back with the video.
 - **Always use theater mode**: opens every video in theater mode. Leaving it by hand lasts until
   the next video.
+- **Continue videos where you left off**: saves where you stop a video and continues from there
+  next time. Shorts, live streams and links with a start time are left alone. Positions are kept
+  on your computer for 14 days, with no limit on how many. While the feature is on, the list
+  button next to it shows the saved videos, where you can delete them one by one.
 - **Hide sponsored content**: removes ads beside, below and on top of the video.
 
 **Everywhere**
@@ -100,6 +104,7 @@ video, which shows up in the account's watch history. To test one mode, name it:
 | `src/content.js` | Marks the YouTube page with the enabled features |
 | `src/content.css` | Styles for each feature |
 | `src/account.js` | Detects the account mode |
+| `src/resume.js`, `src/resume-store.js` | Save and restore video positions |
 | `src/home-feed.js` | Fills the signed-out home page |
 | `src/player.js` | Speeds up ads and turns on theater mode |
 | `src/popup/` | Toolbar popup: feature switches and settings |

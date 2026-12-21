@@ -13,7 +13,7 @@
     {
       "matches": ["*://www.youtube.com/*"],
       "css": ["content.css"],
-      "js": ["features.js", "content.js"],
+      "js": ["features.js", "resume-store.js", "content.js", "resume.js"],
       "run_at": "document_start"
     },
     {

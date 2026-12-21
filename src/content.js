@@ -20,8 +20,10 @@ async function refresh() {
   applySettings();
 }
 
-// Apply popup changes to open tabs without a reload.
-browser.storage.local.onChanged.addListener(refresh);
+// Apply popup changes to open tabs without a reload. Saved video positions are not settings.
+browser.storage.local.onChanged.addListener((changes) => {
+  if (Object.keys(changes).some((key) => !key.startsWith(RESUME_PREFIX))) refresh();
+});
 
 new MutationObserver(() => {
   applySettings();
