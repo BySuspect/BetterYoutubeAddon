@@ -55,6 +55,7 @@ const FEATURE_GROUPS = [
 const FEATURES = FEATURE_GROUPS.flatMap(({ features }) => features);
 
 const DEFAULT_SETTINGS = {
+  enabled: true, // the switch for the whole extension
   theme: null, // null follows the system until the user picks one
   language: "auto",
   account: null, // the mode last detected on YouTube, null until then

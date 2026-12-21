@@ -69,6 +69,14 @@ function applyMode() {
   }
   byId("mode-row").hidden = !settings.developerMode;
   setText(byId("account"), ACCOUNT_LABELS[mode] ?? "modeUnknown");
+  applyEnabled();
+}
+
+// While the whole extension is off, its features are shown dimmed and cannot be changed.
+function applyEnabled() {
+  byId("enabled").checked = settings.enabled;
+  byId("home-main").inert = !settings.enabled;
+  byId("home-main").classList.toggle("off", !settings.enabled);
 }
 
 async function applyLanguage(setting) {
@@ -183,6 +191,11 @@ async function init() {
     if (!byId("saved-videos").hidden) renderSavedVideos();
   });
   bindSelect("mode", "modeOverride", settings.modeOverride, applyMode);
+
+  byId("enabled").addEventListener("change", () => {
+    save("enabled", byId("enabled").checked);
+    applyEnabled();
+  });
 
   const developerMode = byId("developer-mode");
   developerMode.checked = settings.developerMode;

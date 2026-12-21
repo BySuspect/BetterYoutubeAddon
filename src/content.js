@@ -10,7 +10,7 @@ function applySettings() {
   const account = root.getAttribute(ACCOUNT) ?? settings.account;
   const mode = getMode({ ...settings, account });
   for (const feature of FEATURES) {
-    const enabled = settings[feature.id] && isAvailable(feature, mode);
+    const enabled = settings.enabled && settings[feature.id] && isAvailable(feature, mode);
     root.toggleAttribute(`data-by-${feature.id}`, enabled);
   }
 }

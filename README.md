@@ -60,6 +60,10 @@ version. Nothing about your account leaves the browser.
 
 ## Settings
 
+The switch next to the name at the top of the popup turns the whole extension off and on. While
+it is off, YouTube looks as it does without the extension, and your choices for each feature are
+kept for when you turn it back on.
+
 The gear button in the popup holds:
 
 - **Theme**: light or dark. Follows the system until you pick one.

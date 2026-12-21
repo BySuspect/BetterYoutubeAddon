@@ -64,6 +64,10 @@ Hesabınla ilgili hiçbir bilgi tarayıcıdan çıkmaz.
 
 ## Ayarlar
 
+Açılır pencerenin en üstünde, adın yanındaki anahtar eklentinin tamamını kapatıp açar. Kapalıyken
+YouTube eklenti yokmuş gibi görünür; her özellik için yaptığın seçimler tekrar açtığında aynen
+kalır.
+
 Açılır penceredeki çark düğmesinde şunlar bulunur:
 
 - **Tema**: gündüz veya gece. Sen seçene kadar sistem temasını izler.

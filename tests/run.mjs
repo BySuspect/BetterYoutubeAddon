@@ -188,6 +188,16 @@ async function testAccount(mode, browser, check, screenshot) {
   await set("developer-mode", false);
   check("leaving developer mode returns to the detected account", await watch.until(hasFeatures(mode), 5));
 
+  // The switch for the whole extension
+  const noFeatures = `!document.documentElement.getAttributeNames().some((name) => name.startsWith("data-by-") && name !== "data-by-account")`;
+  await set("enabled", false);
+  check("turning the extension off removes every feature", await watch.until(noFeatures, 5) &&
+    await popup.until(`document.getElementById("home-main").inert`, 5));
+  await screenshot(popup, "popup-off", 320, 420);
+  await set("enabled", true);
+  check("turning it on brings them back", await watch.until(hasFeatures(mode), 5) &&
+    await popup.until(`!document.getElementById("home-main").inert`, 5));
+
   // Reload button. The test popup is a tab of its own, so it is pointed at the watch page, the
   // tab opened last.
   await watch.run(`window.beforeReload = true, 1`);

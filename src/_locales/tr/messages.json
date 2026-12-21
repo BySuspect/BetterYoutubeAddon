@@ -80,6 +80,9 @@
   "reloadPage": {
     "message": "Sayfayı yenile"
   },
+  "extensionEnabled": {
+    "message": "BetterYoutube'u aç veya kapat"
+  },
   "settings": {
     "message": "Ayarlar"
   },

@@ -80,6 +80,9 @@
   "reloadPage": {
     "message": "Reload the page"
   },
+  "extensionEnabled": {
+    "message": "Turn BetterYoutube on or off"
+  },
   "settings": {
     "message": "Settings"
   },

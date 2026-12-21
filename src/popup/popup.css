@@ -57,6 +57,14 @@ header {
   border-bottom: 1px solid var(--border);
 }
 
+#enabled {
+  margin-left: auto;
+}
+
+main.off {
+  opacity: 0.45;
+}
+
 footer {
   justify-content: space-between;
   border-top: 1px solid var(--border);
