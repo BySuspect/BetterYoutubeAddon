@@ -24,7 +24,8 @@ if (mode !== "signed-out") {
     console.error(`The ${mode} test account is not set up yet. Run: npm run test:login -- ${mode}`);
     process.exit(1);
   }
-  args.push("--firefox-profile", profile);
+  // The tests mute their profiles; a window to try things in should have sound.
+  args.push("--firefox-profile", profile, "--pref", "media.volume_scale=1.0");
 }
 
 console.log(`Starting Firefox ${mode === "signed-out" ? "signed out" : `with the ${mode} test account`}.`);
