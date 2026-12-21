@@ -28,6 +28,12 @@ async function setMenu(page, open) {
   await page.run(`document.querySelector("#guide-button button, yt-icon-button#guide-button").click(), 1`);
   await page.until(open ? MENU_OPEN : `!(${MENU_OPEN})`, 10);
 }
+// The links of the menu (or of the narrow bar) that are shown, from top to bottom.
+const linkOrder = (entry) => `[...document.querySelectorAll("${entry} a[href]")]
+  .filter((link) => link.offsetHeight)
+  .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
+  .map((link) => link.getAttribute("href")).join(" ")`;
+const ORDER = "/ /feed/subscriptions /feed/you";
 const PLAYER = `document.querySelector("#movie_player")`;
 const PLAYING = `${PLAYER} && !${PLAYER}.classList.contains("ad-showing") && ${PLAYER}.querySelector("video").currentTime > 1`;
 
@@ -99,6 +105,10 @@ async function testAccount(mode, browser, check, screenshot) {
   check("You and Subscriptions show no lists or arrows", await home.until(`${listed}.length === 0`, 5),
     await home.run(`${listed}.map((item) => item.querySelector("a")?.getAttribute("href") ?? item.id).join(" ")`).catch(() => ""));
   await screenshot(home, "home");
+  if (mode !== "signed-out") {
+    check("menu order is Home, Subscriptions, You", await home.until(`${linkOrder("ytd-guide-renderer ytd-guide-entry-renderer")} === "${ORDER}"`, 5),
+      await home.run(linkOrder("ytd-guide-renderer ytd-guide-entry-renderer")));
+  }
 
   // YouTube's surveys open in the same kind of dialog as other pop-ups; only they go away.
   const dialog = (child) => `(async () => {
@@ -118,6 +128,8 @@ async function testAccount(mode, browser, check, screenshot) {
   if (mode !== "signed-out") {
     // The narrow bar, shown while the menu is closed, opens the same lists on hover.
     await setMenu(home, false);
+    check("narrow bar order is Home, Subscriptions, You", await home.until(`${linkOrder("ytd-mini-guide-entry-renderer")} === "${ORDER}"`, 5),
+      await home.run(linkOrder("ytd-mini-guide-entry-renderer")));
     for (const [name, path, link] of [["You", "/feed/you", 'a[href="/feed/history"]'], ["Subscriptions", "/feed/subscriptions", 'a[href^="/@"]']]) {
       const icon = `ytd-mini-guide-entry-renderer:has(a[href="${path}"])`;
       await home.until(`document.querySelector('${icon}')?.offsetHeight`, 10);

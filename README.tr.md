@@ -33,8 +33,8 @@ Hesabınla ilgili hiçbir bilgi tarayıcıdan çıkmaz.
 
 - **Abonelikler ve Siz'i gizle** (hesapsız): ikisi de yalnızca oturum açmanı ister, bu yüzden
   menüde yalnızca Ana Sayfa kalır.
-- **Siz ve Abonelikler altındaki listeleri gizle**: menüde yalnızca Ana Sayfa, Siz ve
-  Abonelikler kalır; açma okları olmadan tek birer bağlantı olarak. Dar yan çubukta üzerlerine
+- **Siz ve Abonelikler altındaki listeleri gizle**: menüde yalnızca Ana Sayfa, Abonelikler ve
+  Siz kalır, bu sırayla; açma okları olmadan tek birer bağlantı olarak. Dar yan çubukta üzerlerine
   gelince açılan listeler de çıkmaz. YouTube'un onları başlık olarak gösterdiği Premium'da da
   aynı görünürler. Geçmiş, oynatma listeleri ve kanalların bu sayfalardan bir
   tık uzaklıktadır.

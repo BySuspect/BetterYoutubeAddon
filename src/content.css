@@ -63,21 +63,25 @@ html[data-by-hide-menu-lists] ytd-popup-container tp-yt-iron-dropdown:has(
   display: none !important;
 }
 
-/* hide-menu-lists, layouts with Home, Subscriptions and You in sections of their own (see menu.js):
-   one list without dividers, in the order Home, You, Subscriptions. */
-html[data-by-hide-menu-lists] ytd-guide-renderer #sections {
+/* hide-menu-lists: Home, Subscriptions and You in that order in every layout, in the menu and in
+   the narrow bar. Where they share one section, You is moved last. */
+html[data-by-hide-menu-lists] :is(
+  ytd-guide-renderer ytd-guide-section-renderer:has(a[href="/"]) > #items,
+  ytd-mini-guide-renderer #items
+) {
   display: flex !important;
   flex-direction: column;
 }
 
-html[data-by-hide-menu-lists] ytd-guide-renderer ytd-guide-section-renderer:has(a[href="/"]) {
-  order: -2;
+html[data-by-hide-menu-lists] :is(
+  ytd-guide-renderer ytd-guide-section-renderer:has(a[href="/"]) > #items > :has(#header-entry a[href="/feed/you"]),
+  ytd-mini-guide-renderer #items > ytd-mini-guide-entry-renderer:has(a[href="/feed/you"])
+) {
+  order: 1;
 }
 
-html[data-by-hide-menu-lists] ytd-guide-renderer ytd-guide-section-renderer:has(#header-entry a[href="/feed/you"]) {
-  order: -1;
-}
-
+/* Layouts with Home, Subscriptions and You in sections of their own (see menu.js): one list
+   without dividers. */
 html[data-by-hide-menu-lists] ytd-guide-renderer
   ytd-guide-section-renderer:is(:has(a[href="/"]), :has(#header-entry a:is([href="/feed/you"], [href="/feed/subscriptions"]))) {
   padding-top: 0 !important;

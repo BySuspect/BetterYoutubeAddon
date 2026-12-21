@@ -31,8 +31,8 @@ version. Nothing about your account leaves the browser.
 
 - **Hide Subscriptions and You** (signed out): both only ask you to sign in, so the menu keeps
   only Home.
-- **Hide the lists under You and Subscriptions**: the menu keeps only Home, You and
-  Subscriptions, as plain links without expand arrows. In the narrow bar, resting the pointer on
+- **Hide the lists under You and Subscriptions**: the menu keeps only Home, Subscriptions and
+  You, in that order, as plain links without expand arrows. In the narrow bar, resting the pointer on
   them no longer opens their lists either. With YouTube Premium, where YouTube shows them as
   headings, they look the same as without it. History, playlists and your channels are one click
   away on those pages.
