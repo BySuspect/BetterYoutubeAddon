@@ -69,9 +69,12 @@ Açılır penceredeki çark düğmesinde şunlar bulunur:
 
 ## Kurulum
 
-[Son sürümdeki](../../releases/latest) zip dosyasını indir. İmzalı olmadığı için Firefox onu
-yalnızca geçici olarak yükler: `about:debugging#/runtime/this-firefox` sayfasını aç, **Geçici
-Eklenti Yükle** seçeneğine tıkla ve zip dosyasını seç. Firefox yeniden başlayınca kalkar.
+[Son sürümdeki](../../releases/latest) `.xpi` dosyasını Firefox'ta aç ve onayla. Mozilla
+tarafından imzalandığı için kalıcı olarak kurulur ve Firefox onu bu depodan kendisi günceller.
+
+`.xpi` dosyası olmayan bir sürümde yalnızca imzasız bir zip bulunur. Firefox onu geçici olarak
+yükler: `about:debugging#/runtime/this-firefox` sayfasını aç, **Geçici Eklenti Yükle**
+seçeneğine tıkla ve zip dosyasını seç.
 
 ## Geliştirme
 
@@ -80,6 +83,7 @@ npm install     # araçları kur
 npm start       # eklenti yüklü geçici bir Firefox profili aç
 npm run lint    # eklentiyi doğrula
 npm run build   # paketi dist/ klasörüne yaz
+npm run sign    # Mozilla'ya imzalat, Sürümler bölümüne bak
 npm test        # eklentiyi gerçek YouTube'da dene
 ```
 
@@ -118,6 +122,7 @@ adını yaz: `npm test -- premium`.
 | `src/resources/` | Resimler, kullanım yerine göre ayrı klasörlerde: `logo/`, `popup/` |
 | `src/_locales/` | Çeviriler |
 | `tests/` | Tarayıcı testleri ve test hesabı kurulumu |
+| `scripts/sign.mjs` | Eklentiyi Mozilla'ya imzalatır |
 | `scripts/changelog.mjs` | Commit başlıklarından changelog oluşturur |
 | `.github/workflows/` | Changelog ve sürüm otomasyonu |
 
@@ -133,6 +138,22 @@ Yeni bir dil eklemek için `src/_locales/<kod>/messages.json` dosyasını oluşt
 
 `main` dalına her gönderimde `CHANGELOG.md` güncellenir. `src/manifest.json` dosyasındaki sürüm
 henüz yayınlanmamışsa derlenip zip olarak da yayınlanır.
+
+Ardından Mozilla onu addons.mozilla.org dışında dağıtım için imzalar; imzalı `.xpi` ve
+`updates.json` sürüme eklenir. Firefox yeni sürümleri son sürümdeki `updates.json` dosyasından
+öğrenir. Mozilla her sürümü yalnızca bir kez imzalar, bu yüzden yeni bir yayın yeni bir sürüm
+numarası ister. İmzalama için iki depo sırrında bir
+[addons.mozilla.org API anahtarı](https://addons.mozilla.org/developers/addon/api/key/) gerekir:
+
+```bash
+gh secret set AMO_JWT_ISSUER
+gh secret set AMO_JWT_SECRET
+```
+
+Her komut değerini göstermeden sorar. İmzasız yayınlanmış bir sürüm bir sonraki çalıştırmada
+imzalanır; bu çalıştırma Actions sekmesinden elle de başlatılabilir. Kendi bilgisayarında
+imzalamak için `.env.example` dosyasını `.env` olarak kopyala, anahtarı doldur ve `npm run sign`
+komutunu çalıştır.
 
 ## Lisans
 

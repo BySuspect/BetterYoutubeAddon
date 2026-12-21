@@ -30,6 +30,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
+      "update_url": "https://github.com/BySuspect/BetterYoutubeAddon/releases/latest/download/updates.json",
       "id": "{5c3dd2f0-d093-446e-af9d-291a63987821}",
       "strict_min_version": "142.0",
       "data_collection_permissions": {

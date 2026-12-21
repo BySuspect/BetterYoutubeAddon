@@ -62,9 +62,12 @@ The gear button in the popup holds:
 
 ## Install
 
-Download the zip from the [latest release](../../releases/latest). It is not signed, so Firefox
-only loads it temporarily: open `about:debugging#/runtime/this-firefox`, choose **Load Temporary
-Add-on** and pick the zip. It is gone after Firefox restarts.
+Open the `.xpi` file of the [latest release](../../releases/latest) in Firefox and confirm.
+It is signed by Mozilla, so it stays installed, and Firefox updates it from this repository by
+itself.
+
+A release without an `.xpi` only has an unsigned zip, which Firefox loads temporarily: open
+`about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and pick the zip.
 
 ## Development
 
@@ -73,6 +76,7 @@ npm install     # install the tooling
 npm start       # open a temporary Firefox profile with the extension loaded
 npm run lint    # validate the extension
 npm run build   # write the package to dist/
+npm run sign    # have Mozilla sign it, see Releases
 npm test        # check the extension on the real YouTube
 ```
 
@@ -111,6 +115,7 @@ video, which shows up in the account's watch history. To test one mode, name it:
 | `src/resources/` | Images, in one folder per place of use: `logo/`, `popup/` |
 | `src/_locales/` | Translations |
 | `tests/` | Browser tests and test account setup |
+| `scripts/sign.mjs` | Has Mozilla sign the extension |
 | `scripts/changelog.mjs` | Builds the changelog from commit titles |
 | `.github/workflows/` | Changelog and release automation |
 
@@ -125,6 +130,21 @@ To add a language, create `src/_locales/<code>/messages.json` and list it in
 
 Every push to `main` updates `CHANGELOG.md`. If the version in `src/manifest.json` has no release
 yet, it is also built and published as a zip.
+
+Mozilla then signs it for distribution outside addons.mozilla.org, and the signed `.xpi` and
+`updates.json` are added to the release. Firefox reads `updates.json` from the latest release to
+find new versions. Mozilla signs each version only once, so a new release needs a new version.
+Signing needs an [addons.mozilla.org API key](https://addons.mozilla.org/developers/addon/api/key/)
+in two repository secrets:
+
+```bash
+gh secret set AMO_JWT_ISSUER
+gh secret set AMO_JWT_SECRET
+```
+
+Each command asks for its value without showing it. A release that was published without a
+signature gets one on the next run, which can also be started from the Actions tab. To sign on
+your own computer, copy `.env.example` to `.env`, fill in the key and run `npm run sign`.
 
 ## License
 

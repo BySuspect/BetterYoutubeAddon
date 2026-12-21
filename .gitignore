@@ -1,4 +1,5 @@
 node_modules/
 dist/
 .env
+.amo-upload-uuid
 .claude/settings.local.json

@@ -7,7 +7,8 @@
     "start": "web-ext run --source-dir src --start-url https://www.youtube.com/",
     "test": "node tests/run.mjs",
     "test:login": "node tests/login.mjs",
-    "lint": "web-ext lint --source-dir src",
+    "lint": "web-ext lint --source-dir src --self-hosted",
+    "sign": "node --env-file=.env scripts/sign.mjs",
     "build": "web-ext build --source-dir src --artifacts-dir dist --overwrite-dest"
   },
   "devDependencies": {

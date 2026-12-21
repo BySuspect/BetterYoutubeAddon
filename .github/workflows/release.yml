@@ -1,6 +1,13 @@
 name: Release
 
-# Publishes a release when the version in src/manifest.json has none yet.
+# Publishes a release when the version in src/manifest.json has none yet, and adds the version
+# signed by Mozilla (.xpi) to it. A release that has no .xpi yet, for example because the
+# signature took too long, gets one on a later run, signed from that release's own commit.
+#
+# Signing needs two repository secrets with an addons.mozilla.org API key
+# (https://addons.mozilla.org/developers/addon/api/key/). Without them releases only get the zip.
+#   AMO_JWT_ISSUER  the "JWT issuer" value
+#   AMO_JWT_SECRET  the "JWT secret" value
 on:
   push:
     branches: [main]
@@ -16,23 +23,31 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
+      SIGNING: ${{ secrets.AMO_JWT_ISSUER != '' && secrets.AMO_JWT_SECRET != '' }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Check whether this version is released
+      - name: Check what this version still needs
         id: check
         run: |
-          tag="v$(jq -r .version src/manifest.json)"
+          version=$(jq -r .version src/manifest.json)
+          tag="v$version"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          if gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[].tag_name' > tags.txt; then
-            grep -qxF "$tag" tags.txt && echo "new=false" >> "$GITHUB_OUTPUT" || echo "new=true" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if assets=$(gh release view "$tag" --json assets --jq '.assets[].name' 2>/dev/null); then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            grep -q '\.xpi$' <<< "$assets" && signed=true || signed=false
           else
-            exit 1
+            echo "new=true" >> "$GITHUB_OUTPUT"
+            signed=false
           fi
-          rm tags.txt
+          if [ "$signed" = false ] && [ "$SIGNING" != true ]; then
+            echo "::warning::Add the AMO_JWT_ISSUER and AMO_JWT_SECRET secrets to sign $tag."
+          fi
+          [ "$signed" = false ] && [ "$SIGNING" = true ] && echo "sign=true" >> "$GITHUB_OUTPUT" || true
       - uses: actions/setup-node@v7
-        if: steps.check.outputs.new == 'true'
+        if: steps.check.outputs.new == 'true' || steps.check.outputs.sign == 'true'
         with:
           node-version: 24
           cache: npm
@@ -46,3 +61,22 @@ jobs:
           npm run build
           node scripts/changelog.mjs --current > notes.md
           gh release create "$TAG" dist/*.zip --target "$GITHUB_SHA" --title "BetterYoutube $TAG" --notes-file notes.md
+      - name: Sign and add to the release
+        if: steps.check.outputs.sign == 'true'
+        env:
+          TAG: ${{ steps.check.outputs.tag }}
+          NEW: ${{ steps.check.outputs.new }}
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          # An older release is signed from its own commit, so the file matches its zip.
+          if [ "$NEW" = false ]; then
+            git checkout -q "$TAG"
+            if ! grep -q update_url src/manifest.json; then
+              echo "::notice::$TAG predates automatic updates; it is signed without them."
+            fi
+          fi
+          git checkout -q "$GITHUB_SHA" -- scripts/sign.mjs
+          npm ci
+          node scripts/sign.mjs --wait 15
+          gh release upload "$TAG" dist/*.xpi dist/updates.json --clobber
