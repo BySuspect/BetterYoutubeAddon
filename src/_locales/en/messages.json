@@ -35,6 +35,9 @@
   "featureHideMenuLists": {
     "message": "Hide the lists under You and Subscriptions"
   },
+  "featureHideMenuAccountLinks": {
+    "message": "Hide Subscriptions and You"
+  },
   "featureHideMenuReport": {
     "message": "Hide Report history"
   },

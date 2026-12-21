@@ -17,7 +17,7 @@ version. Nothing about your account leaves the browser.
 | Hide recommendations | | ✓ | ✓ |
 | Bring back recommendations when signed out | ✓ | | |
 | Hide sponsored content, speed up ads | ✓ | ✓ | |
-| Hide sign-in prompt | ✓ | | |
+| Hide sign-in prompt, hide Subscriptions and You | ✓ | | |
 | Hide Settings and Help | | ✓ | ✓ |
 
 **Home page**
@@ -29,6 +29,8 @@ version. Nothing about your account leaves the browser.
 
 **Side menu**
 
+- **Hide Subscriptions and You** (signed out): both only ask you to sign in, so the menu keeps
+  only Home.
 - **Hide the lists under You and Subscriptions**: the menu keeps only Home, You and
   Subscriptions, as plain links without expand arrows. History, playlists and your channels
   are one click away on those pages.
@@ -79,6 +81,7 @@ A release without an `.xpi` only has an unsigned zip, which Firefox loads tempor
 
 ```bash
 npm install     # install the tooling
+npm run help    # list every command
 npm start       # open a temporary Firefox profile with the extension loaded
 npm run lint    # validate the extension
 npm run build   # write the package to dist/
@@ -106,6 +109,9 @@ repository. Anyone with those folders can use the accounts, so never share them.
 video, which shows up in the account's watch history. To test one mode, name it:
 `npm test -- premium`.
 
+`npm start -- free` and `npm start -- premium` open Firefox with the extension and a copy of that
+account's profile, so you are signed in. The copy is thrown away when Firefox closes.
+
 ## Layout
 
 | Path | Purpose |
@@ -122,6 +128,8 @@ video, which shows up in the account's watch history. To test one mode, name it:
 | `src/resources/` | Images, in one folder per place of use: `logo/`, `popup/` |
 | `src/_locales/` | Translations |
 | `tests/` | Browser tests and test account setup |
+| `scripts/start.mjs` | Opens Firefox with the extension, signed out or with a test account |
+| `scripts/help.mjs` | Lists the commands |
 | `scripts/sign.mjs` | Has Mozilla sign the extension |
 | `scripts/changelog.mjs` | Builds the changelog from commit titles |
 | `.github/workflows/` | Changelog and release automation |

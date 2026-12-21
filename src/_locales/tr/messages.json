@@ -35,6 +35,9 @@
   "featureHideMenuLists": {
     "message": "Siz ve Abonelikler altındaki listeleri gizle"
   },
+  "featureHideMenuAccountLinks": {
+    "message": "Abonelikler ve Siz'i gizle"
+  },
   "featureHideMenuReport": {
     "message": "Bildirme geçmişi'ni gizle"
   },

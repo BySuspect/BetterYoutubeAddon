@@ -46,6 +46,14 @@ html[data-by-hide-menu-lists]
   display: none !important;
 }
 
+/* hide-menu-account-links: Subscriptions, You and History only ask to sign in while signed out. */
+html[data-by-hide-menu-account-links]
+  :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(a:is(
+    [href="/feed/subscriptions"], [href="/feed/you"], [href="/feed/history"]
+  )) {
+  display: none !important;
+}
+
 /* hide-menu-sign-in */
 html[data-by-hide-menu-sign-in] ytd-guide-signin-promo-renderer {
   display: none !important;
@@ -115,6 +123,15 @@ html[data-by-hide-menu-explore][data-by-hide-menu-more][data-by-hide-menu-settin
   ytd-guide-section-renderer:not(:has(
     ~ ytd-guide-section-renderer
     a:is([href="/"], [href^="/@"], [href="/feed/channels"], [href="/feed/you"], [href="/feed/history"])
+  )) {
+  border-bottom: 0 !important;
+}
+
+/* The same while Settings and Help stays: it is then the only later section that is shown. */
+html[data-by-hide-menu-explore][data-by-hide-menu-more][data-by-hide-menu-report]:not([data-by-hide-menu-settings])
+  ytd-guide-section-renderer:not(:has(
+    ~ ytd-guide-section-renderer
+    a:is([href="/"], [href^="/@"], [href="/feed/channels"], [href="/feed/you"], [href="/feed/history"], [href="/account"])
   )) {
   border-bottom: 0 !important;
 }

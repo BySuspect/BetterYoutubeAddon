@@ -4,7 +4,8 @@
   "license": "MIT",
   "description": "Firefox extension that customizes YouTube",
   "scripts": {
-    "start": "web-ext run --source-dir src --start-url https://www.youtube.com/",
+    "help": "node scripts/help.mjs",
+    "start": "node scripts/start.mjs",
     "test": "node tests/run.mjs",
     "test:login": "node tests/login.mjs",
     "lint": "web-ext lint --source-dir src --self-hosted",

@@ -18,7 +18,7 @@ Hesabınla ilgili hiçbir bilgi tarayıcıdan çıkmaz.
 | Önerileri gizle | | ✓ | ✓ |
 | Hesap yokken önerileri geri getir | ✓ | | |
 | Sponsorlu içerikleri gizle, reklamları hızlı geç | ✓ | ✓ | |
-| Oturum açma uyarısını gizle | ✓ | | |
+| Oturum açma uyarısını gizle, Abonelikler ve Siz'i gizle | ✓ | | |
 | Ayarlar ve Yardım'ı gizle | | ✓ | ✓ |
 
 **Ana sayfa**
@@ -31,6 +31,8 @@ Hesabınla ilgili hiçbir bilgi tarayıcıdan çıkmaz.
 
 **Sol menü**
 
+- **Abonelikler ve Siz'i gizle** (hesapsız): ikisi de yalnızca oturum açmanı ister, bu yüzden
+  menüde yalnızca Ana Sayfa kalır.
 - **Siz ve Abonelikler altındaki listeleri gizle**: menüde yalnızca Ana Sayfa, Siz ve
   Abonelikler kalır; açma okları olmadan tek birer bağlantı olarak. Geçmiş, oynatma listeleri
   ve kanalların bu sayfalardan bir tık uzaklıktadır.
@@ -85,6 +87,7 @@ seçeneğine tıkla ve zip dosyasını seç.
 
 ```bash
 npm install     # araçları kur
+npm run help    # tüm komutları listele
 npm start       # eklenti yüklü geçici bir Firefox profili aç
 npm run lint    # eklentiyi doğrula
 npm run build   # paketi dist/ klasörüne yaz
@@ -112,6 +115,9 @@ profillerinde kalır. Bu klasörleri ele geçiren hesapları kullanabilir, kimse
 Testler bir video oynatır, bu da hesabın izleme geçmişinde görünür. Tek bir modu denemek için
 adını yaz: `npm test -- premium`.
 
+`npm start -- free` ve `npm start -- premium`, Firefox'u eklentiyle ve o hesabın profilinin bir
+kopyasıyla açar, böylece oturumun açık olur. Kopya Firefox kapanınca silinir.
+
 ## Yapı
 
 | Yol | Görevi |
@@ -128,6 +134,8 @@ adını yaz: `npm test -- premium`.
 | `src/resources/` | Resimler, kullanım yerine göre ayrı klasörlerde: `logo/`, `popup/` |
 | `src/_locales/` | Çeviriler |
 | `tests/` | Tarayıcı testleri ve test hesabı kurulumu |
+| `scripts/start.mjs` | Firefox'u eklentiyle, hesapsız ya da bir test hesabıyla açar |
+| `scripts/help.mjs` | Komutları listeler |
 | `scripts/sign.mjs` | Eklentiyi Mozilla'ya imzalatır |
 | `scripts/changelog.mjs` | Commit başlıklarından changelog oluşturur |
 | `.github/workflows/` | Changelog ve sürüm otomasyonu |

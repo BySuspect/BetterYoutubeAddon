@@ -25,6 +25,7 @@ const FEATURE_GROUPS = [
     features: [
       { id: "hide-menu-shorts", label: "featureHideMenuShorts" },
       { id: "hide-menu-lists", label: "featureHideMenuLists" },
+      { id: "hide-menu-account-links", label: "featureHideMenuAccountLinks", modes: [SIGNED_OUT] },
       { id: "hide-menu-sign-in", label: "featureHideMenuSignIn", modes: [SIGNED_OUT] },
       { id: "hide-menu-explore", label: "featureHideMenuExplore" },
       { id: "hide-menu-more", label: "featureHideMenuMore" },

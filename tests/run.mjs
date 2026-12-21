@@ -15,7 +15,7 @@ const EVERYWHERE = [
 ];
 const ADS = ["hide-home-ads", "speed-up-ads", "hide-watch-ads"];
 const EXPECTED = {
-  "signed-out": [...EVERYWHERE, ...ADS, "restore-home-feed", "hide-menu-sign-in"],
+  "signed-out": [...EVERYWHERE, ...ADS, "restore-home-feed", "hide-menu-account-links", "hide-menu-sign-in"],
   free: [...EVERYWHERE, ...ADS, "hide-home-feed", "hide-menu-settings"],
   premium: [...EVERYWHERE, "hide-home-feed", "hide-menu-settings"],
 };
@@ -76,10 +76,13 @@ async function testAccount(mode, browser, check, screenshot) {
   const unwanted = `[...document.querySelectorAll("ytd-guide-renderer ytd-guide-entry-renderer")].filter((entry) =>
     entry.offsetHeight && entry.querySelector('a[title="Shorts"], a[href="/gaming"], a[href="/premium"], a[href="/reporthistory"]'))`;
   check("side menu has no unwanted entries", await home.until(`${unwanted}.length === 0`, 5));
-  // Signed out, YouTube shows You only sometimes.
-  const kept = JSON.stringify(mode === "signed-out" ? ["/", "/feed/subscriptions"] : ["/", "/feed/you", "/feed/subscriptions"]);
-  check("side menu keeps Home, You and Subscriptions", await home.until(
-    `${kept}.every((path) => document.querySelector(\`ytd-guide-entry-renderer a[href="\${path}"]\`)?.offsetHeight)`, 5),
+  // Signed out, only Home is left.
+  const kept = JSON.stringify(mode === "signed-out" ? ["/"] : ["/", "/feed/you", "/feed/subscriptions"]);
+  const shown = `[...document.querySelectorAll("ytd-guide-entry-renderer a[href], ytd-mini-guide-entry-renderer a[href]")]
+    .filter((link) => link.offsetHeight).map((link) => link.getAttribute("href"))`;
+  check(mode === "signed-out" ? "side menu keeps only Home" : "side menu keeps Home, You and Subscriptions", await home.until(
+    `${kept}.every((path) => document.querySelector(\`ytd-guide-entry-renderer a[href="\${path}"]\`)?.offsetHeight) &&
+      (${JSON.stringify(mode)} !== "signed-out" || !${shown}.some((path) => ["/feed/subscriptions", "/feed/you", "/feed/history"].includes(path)))`, 5),
     await home.run(`[...document.querySelectorAll("ytd-guide-entry-renderer a[href]")].filter((link) => link.offsetHeight).map((link) => link.getAttribute("href")).join(" ")`).catch(() => ""));
   const listed = `[...document.querySelectorAll("ytd-guide-renderer ytd-guide-section-renderer")]
     .filter((section) => section.querySelector('a[href="/feed/you"], a[href="/feed/subscriptions"]'))
