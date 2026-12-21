@@ -1,6 +1,6 @@
 // Firefox profiles for the test accounts. They hold real sign-ins, so they live outside the
 // repository and are readable only by their owner.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
@@ -19,4 +19,6 @@ export function prepareProfile(path, prefs) {
     ([name, value]) => `user_pref(${JSON.stringify(name)}, ${JSON.stringify(value)});`,
   );
   writeFileSync(join(path, "user.js"), `${lines.join("\n")}\n`);
+  // Left behind by a run that was stopped; see toolkit.startup.max_resumed_crashes.
+  rmSync(join(path, ".startup-incomplete"), { force: true });
 }

@@ -6,6 +6,7 @@ import { FIREFOX, prepareProfile } from "./profiles.mjs";
 
 const SOURCE = fileURLToPath(new URL("../src", import.meta.url));
 const EXTENSION_HOST = "11111111-2222-4333-8444-555555555555";
+const TIMEOUT = 30_000;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -19,6 +20,7 @@ function waitForAddress(firefox) {
     });
     firefox.on("error", reject);
     firefox.on("exit", () => reject(new Error("Firefox closed early. Is its profile in use?")));
+    setTimeout(() => reject(new Error("Firefox did not start in 30 s. Is its profile in use?")), 30_000);
   });
 }
 
@@ -38,10 +40,20 @@ async function connect(address) {
     if (message.type === "error") request.reject(new Error(`${message.error}: ${message.message}`));
     else request.resolve(message.result);
   };
+  // A command whose page goes away may never be answered, so none waits longer than this.
   return (method, params = {}) =>
     new Promise((resolve, reject) => {
-      pending.set(++lastId, { resolve, reject });
-      socket.send(JSON.stringify({ id: lastId, method, params }));
+      const id = ++lastId;
+      const timer = setTimeout(() => {
+        pending.delete(id);
+        reject(new Error(`${method} got no answer in ${TIMEOUT / 1000} s`));
+      }, TIMEOUT);
+      const done = (settle) => (value) => {
+        clearTimeout(timer);
+        settle(value);
+      };
+      pending.set(id, { resolve: done(resolve), reject: done(reject) });
+      socket.send(JSON.stringify({ id, method, params }));
     });
 }
 
@@ -94,6 +106,9 @@ export async function openBrowser(profile) {
     "extensions.webextensions.uuids": JSON.stringify({ [id]: EXTENSION_HOST }),
     "media.autoplay.default": 0,
     "media.volume_scale": "0.0",
+    // A run that was stopped looks like a crash. Firefox would then restart to offer safe mode,
+    // which a headless browser can never answer.
+    "toolkit.startup.max_resumed_crashes": -1,
   });
 
   const firefox = spawn(
