@@ -99,6 +99,21 @@ async function testAccount(mode, browser, check, screenshot) {
     await home.run(`${listed}.map((item) => item.querySelector("a")?.getAttribute("href") ?? item.id).join(" ")`).catch(() => ""));
   await screenshot(home, "home");
 
+  // YouTube's surveys open in the same kind of dialog as other pop-ups; only they go away.
+  const dialog = (child) => `(async () => {
+    const dialog = document.createElement("tp-yt-paper-dialog");
+    dialog.append(document.createElement("${child}"));
+    document.querySelector("ytd-popup-container").append(dialog);
+    dialog.open();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const shown = getComputedStyle(dialog).display !== "none";
+    dialog.close();
+    dialog.remove();
+    return shown;
+  })()`;
+  check("survey pop-ups are hidden, other dialogs stay",
+    !(await home.run(dialog("ytd-single-option-survey-renderer"))) && (await home.run(dialog("ytd-other-renderer"))));
+
   if (mode !== "signed-out") {
     // The narrow bar, shown while the menu is closed, opens the same lists on hover.
     await setMenu(home, false);

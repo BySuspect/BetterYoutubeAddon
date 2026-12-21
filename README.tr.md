@@ -59,8 +59,8 @@ Hesabınla ilgili hiçbir bilgi tarayıcıdan çıkmaz.
 
 - **Akışlarda ve aramada Shorts'u gizle**: Shorts raflarını akışlardan ve arama sonuçlarından
   kaldırır.
-- **YouTube'un tanıtım pencerelerini gizle**: YouTube Music, Premium ve benzeri ürünler için
-  çıkan pencereleri kaldırır.
+- **YouTube'un tanıtım pencerelerini ve anketlerini gizle**: YouTube Music, Premium ve benzeri
+  ürünler için çıkan pencereleri ve "Önerileriniz bugün nasıl?" gibi anketleri kaldırır.
 
 ## Ayarlar
 

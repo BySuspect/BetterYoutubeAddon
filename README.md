@@ -55,7 +55,8 @@ version. Nothing about your account leaves the browser.
 **Everywhere**
 
 - **Hide Shorts in feeds and search**: removes Shorts shelves from feeds and search results.
-- **Hide YouTube's own promo pop-ups**: removes pop-ups for YouTube Music, Premium and the like.
+- **Hide YouTube's own promo pop-ups and surveys**: removes pop-ups for YouTube Music, Premium
+  and the like, and surveys such as "How are your recommendations today?".
 
 ## Settings
 

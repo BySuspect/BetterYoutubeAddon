@@ -181,7 +181,14 @@ html[data-by-hide-shorts] :is(
   display: none !important;
 }
 
-/* hide-promos: pop-ups for YouTube Music, Premium and the like; other dialogs stay */
-html[data-by-hide-promos] tp-yt-paper-dialog:has(> yt-mealbar-promo-renderer) {
+/* hide-promos: pop-ups for YouTube Music, Premium and the like, and YouTube's surveys ("How are
+   your recommendations today?"); other dialogs stay */
+html[data-by-hide-promos] :is(
+  tp-yt-paper-dialog:has(> :is(
+    yt-mealbar-promo-renderer, ytd-single-option-survey-renderer, ytd-checkbox-survey-renderer
+  )),
+  ytd-inline-survey-renderer,
+  ytd-rich-section-renderer:has(ytd-inline-survey-renderer)
+) {
   display: none !important;
 }
